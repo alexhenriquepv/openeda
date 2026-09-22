@@ -3,6 +3,7 @@ import asyncio
 import os
 import json
 import time
+import httpx
 from dotenv import load_dotenv
 
 # Load env vars
@@ -145,6 +146,132 @@ class ContextAgentRunner(BaselineRunner):
                 
                 window = [] # clear batch
 
+# Baseline 4: Edge LLM (local SLM via Ollama)
+class EdgeLLMRunner(BaselineRunner):
+    """
+    Simula a proposta do Cap. 6.3 da Qualificação: migração da Camada de
+    Planejamento para a borda usando um SLM rodando localmente via Ollama.
+
+    Mantém o mesmo pipeline de pré-processamento do OpenEDARunner (CEP + RAG)
+    para isolar a única variável de interesse: cloud LLM vs. edge LLM.
+    Latência medida é local (sem round-trip de rede), custo de tokens é zero.
+    """
+
+    def __init__(
+        self,
+        metrics: EvaluationMetricsCollector,
+        model_name: str = "gemma3:1b",
+        ollama_url: str = "http://localhost:11434",
+    ):
+        super().__init__(metrics)
+        self.model_name = model_name
+        self.ollama_url = ollama_url
+
+    def _check_ollama(self) -> bool:
+        """Verifica se o Ollama está rodando e o modelo está disponível."""
+        try:
+            resp = httpx.get(f"{self.ollama_url}/api/tags", timeout=3)
+            tags = resp.json()
+            available = [m["name"] for m in tags.get("models", [])]
+            # Verifica prefixo para cobrir tags como "gemma3:1b" e "gemma3:1b-instruct"
+            model_base = self.model_name.split(":")[0]
+            if not any(model_base in name for name in available):
+                print(f"[EdgeLLM] Modelo '{self.model_name}' não encontrado. Disponíveis: {available}")
+                return False
+            return True
+        except Exception as e:
+            print(f"[EdgeLLM] Ollama não está acessível em {self.ollama_url}: {e}")
+            return False
+
+    async def _query_ollama(self, prompt: str) -> tuple[str, float]:
+        """
+        Envia prompt ao Ollama e retorna (texto_resposta, latencia_s).
+        Usa a API /api/generate com stream=False para medir latência total.
+        """
+        payload = {
+            "model": self.model_name,
+            "prompt": prompt,
+            "stream": False,
+            "options": {
+                "temperature": 0.0,   # Determinístico para comparação justa
+                "num_predict": 8,     # Apenas YES/NO — economiza tempo de geração
+            },
+        }
+        async with httpx.AsyncClient(timeout=60) as client:
+            start_t = time.time()
+            resp = await client.post(f"{self.ollama_url}/api/generate", json=payload)
+            latency = time.time() - start_t
+            data = resp.json()
+            return data.get("response", "").strip(), latency
+
+    async def process_stream(self, ingestor: CASASStreamIngestor):
+        print(f"[EdgeLLM] Iniciando com modelo local: {self.model_name} via {self.ollama_url}")
+
+        if not self._check_ollama():
+            print("[EdgeLLM] Abortando: Ollama indisponível ou modelo não encontrado.")
+            print("[EdgeLLM] Instale com: ollama pull", self.model_name)
+            return
+
+        # Reutiliza o mesmo pipeline de pré-processamento do OpenEDARunner
+        from openeda.core import EventBus, TaskRegistry
+        from openeda.layers import ProcessingLayer
+        from openeda.providers.chroma_rag import ChromaRAGProvider
+
+        bus = EventBus()
+        registry = TaskRegistry()
+        rag = ChromaRAGProvider(kb_path="../knowledge_base")
+
+        # Registra a mesma tool dummy para manter o registry consistente
+        from openeda.interfaces import ActionTask
+        class InterveneTask:
+            name = "Intervene"
+            description = "Intervene when patient makes an anomaly."
+            parameters_schema = {"type": "object", "properties": {"reason": {"type": "string"}}}
+            async def execute(self, params):
+                pass
+        registry.register_action_task(InterveneTask())
+
+        processing_layer = ProcessingLayer(registry=registry, rag=rag)
+
+        for event in ingestor.read_stream():
+            # Etapa 1: CEP + RAG (idêntico ao OpenEDARunner)
+            result = await processing_layer.process(event)
+            if result is None:
+                continue  # Evento filtrado pelo CEP — sem custo de inferência
+
+            # Etapa 2: Inferência local com SLM
+            context_str = str(result)
+            prompt = (
+                f"You are an IoT health monitoring assistant.\n"
+                f"Context window from sensors: {context_str}\n"
+                f"Does any event require immediate intervention for the patient? "
+                f"Reply with exactly YES or NO."
+            )
+
+            try:
+                response_text, latency = await self._query_ollama(prompt)
+                predicted_label = "YES" in response_text.upper()
+
+                true_label = (
+                    "error" in str(event.payload).lower()
+                    or "interruption" in str(event.payload).lower()
+                )
+
+                self.metrics.add_proactive_prediction(
+                    true_label=true_label, predicted_label=predicted_label
+                )
+                # Tokens locais não têm custo de API; registramos 0 para diferenciar
+                # nas métricas operacionais da comparação com os runners de nuvem.
+                self.metrics.add_operational_metric(
+                    latency_s=latency, input_tokens=0, output_tokens=0
+                )
+                if predicted_label:
+                    self.metrics.add_tool_call("Intervene", "Intervene", True)
+
+            except Exception as e:
+                print(f"[EdgeLLM] Erro na inferência local: {e}")
+
+
 # Proposed: OpenEDA
 class OpenEDARunner(BaselineRunner):
     async def process_stream(self, ingestor: CASASStreamIngestor):
@@ -201,7 +328,9 @@ class OpenEDARunner(BaselineRunner):
 
 async def main():
     parser = argparse.ArgumentParser(description="OpenEDA Validation Test Harness")
-    parser.add_argument("--baseline", type=str, required=True, choices=["naive", "opencha", "contextagent", "openeda"], help="Which architecture to run")
+    parser.add_argument("--baseline", type=str, required=True, choices=["naive", "opencha", "contextagent", "openeda", "edgellm"], help="Which architecture to run")
+    parser.add_argument("--edge-model", type=str, default="gemma3:1b", help="Nome do modelo Ollama para o baseline edgellm (default: gemma3:1b)")
+    parser.add_argument("--ollama-url", type=str, default="http://localhost:11434", help="URL base do servidor Ollama (default: http://localhost:11434)")
     parser.add_argument("--dataset", type=str, required=True, help="Path to CASAS zip dataset")
     args = parser.parse_args()
 
@@ -216,6 +345,8 @@ async def main():
         runner = ContextAgentRunner(metrics)
     elif args.baseline == "openeda":
         runner = OpenEDARunner(metrics)
+    elif args.baseline == "edgellm":
+        runner = EdgeLLMRunner(metrics, model_name=args.edge_model, ollama_url=args.ollama_url)
 
     await runner.process_stream(ingestor)
     
