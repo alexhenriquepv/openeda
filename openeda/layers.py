@@ -20,14 +20,34 @@ class ProcessingLayer:
         self.registry = registry
         self.rag = rag
         self.history = history
+        self.task_buffers = {}
 
-    async def process(self, event: Event) -> TaskResult:
-        task = self.registry.get_processing_task(event.task_name)
-        if not task:
-            raise ValueError(f"No processing task found for: {event.task_name}")
+    async def process(self, event: Event) -> Optional[TaskResult]:
+        from .cep_rules import CEPEngine
+        task_name = event.task_name
         
-        print(f"[ProcessingLayer] Processing event: {event.event_id}")
-        result = await task.process(event)
+        if task_name not in self.task_buffers:
+            self.task_buffers[task_name] = []
+            
+        self.task_buffers[task_name].append(event)
+        
+        # Evaluate window with CEPEngine
+        should_trigger = CEPEngine.evaluate(self.task_buffers[task_name])
+        
+        if not should_trigger:
+            return None
+            
+        print(f"[ProcessingLayer] Window triggered for task: {task_name} with {len(self.task_buffers[task_name])} events")
+        
+        task = self.registry.get_processing_task(task_name)
+        if not task:
+            from .models import TaskResult
+            result = TaskResult(features={"event_count": len(self.task_buffers[task_name]), "latest_event": event.payload})
+        else:
+            result = await task.process(event)
+            
+        # Clear buffer after processing
+        self.task_buffers[task_name] = []
         
         # Enrich with RAG
         if self.rag:
@@ -36,7 +56,6 @@ class ProcessingLayer:
             
         # Enrich with History
         if self.history:
-            # Get last 5 actions to give context
             recent_actions = await self.history.get_recent(5)
             result.history = recent_actions
             
@@ -109,6 +128,9 @@ class OpenEDAEngine:
             try:
                 # 1. Processing
                 result = await self.processing_layer.process(event)
+                
+                if result is None:
+                    continue
                 
                 # 2. Planning
                 actions = await self.planning_layer.plan(result, event)

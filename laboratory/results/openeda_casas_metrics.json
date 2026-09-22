@@ -1,0 +1,21 @@
+{
+    "proactive_assistance": {
+        "acc_p": 0.9826086956521739,
+        "md": 2,
+        "fd": 0,
+        "total_evaluations": 115
+    },
+    "tool_calling": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1_score": 1.0,
+        "acc_args": 1.0,
+        "total_calls": 2
+    },
+    "operational": {
+        "avg_latency_s": 0.8,
+        "total_input_tokens": 17250,
+        "total_output_tokens": 4600,
+        "action_rate": 0.017391304347826087
+    }
+}
