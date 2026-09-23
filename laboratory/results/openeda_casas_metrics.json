@@ -1,8 +1,8 @@
 {
     "proactive_assistance": {
-        "acc_p": 0.9826086956521739,
-        "md": 2,
-        "fd": 0,
+        "acc_p": 0.8782608695652174,
+        "md": 4,
+        "fd": 10,
         "total_evaluations": 115
     },
     "tool_calling": {
@@ -10,12 +10,12 @@
         "recall": 1.0,
         "f1_score": 1.0,
         "acc_args": 1.0,
-        "total_calls": 2
+        "total_calls": 10
     },
     "operational": {
-        "avg_latency_s": 0.8,
-        "total_input_tokens": 17250,
-        "total_output_tokens": 4600,
-        "action_rate": 0.017391304347826087
+        "avg_latency_s": 4.7529453920281455,
+        "total_input_tokens": 23500,
+        "total_output_tokens": 1550,
+        "action_rate": 0.08695652173913043
     }
 }

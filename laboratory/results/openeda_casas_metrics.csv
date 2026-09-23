@@ -1,2 +1,2 @@
 proactive_assistance_acc_p,proactive_assistance_md,proactive_assistance_fd,proactive_assistance_total_evaluations,tool_calling_precision,tool_calling_recall,tool_calling_f1_score,tool_calling_acc_args,tool_calling_total_calls,operational_avg_latency_s,operational_total_input_tokens,operational_total_output_tokens,operational_action_rate
-0.9826086956521739,2,0,115,1.0,1.0,1.0,1.0,2,0.8,17250,4600,0.017391304347826087
+0.8782608695652174,4,10,115,1.0,1.0,1.0,1.0,10,4.7529453920281455,23500,1550,0.08695652173913043

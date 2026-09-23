@@ -2,6 +2,7 @@ import argparse
 import asyncio
 import os
 import json
+import pathlib
 import time
 import httpx
 from dotenv import load_dotenv
@@ -335,7 +336,8 @@ async def main():
     args = parser.parse_args()
 
     ingestor = CASASStreamIngestor(args.dataset)
-    metrics = EvaluationMetricsCollector(output_dir="results")
+    results_dir = str(pathlib.Path(__file__).parent / "results")
+    metrics = EvaluationMetricsCollector(output_dir=results_dir)
 
     if args.baseline == "naive":
         runner = NaiveLLMRunner(metrics)
