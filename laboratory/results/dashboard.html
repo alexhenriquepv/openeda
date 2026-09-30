@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>OpenEDA - Benchmark Dashboard</title>
+  <!-- Chart.js -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+  <style>
+    /* Design Aesthetics: Modern, clean, and vibrant */
+    :root {
+      --primary: #3498db;
+      --secondary: #2c3e50;
+      --edge-color: #e74c3c;
+      --gemini-color: #2ecc71;
+      --bg-color: #f8f9fa;
+      --card-bg: #ffffff;
+      --text-main: #333333;
+      --text-muted: #7f8c8d;
+      --border-color: #ecf0f1;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg-color);
+      color: var(--text-main);
+      margin: 0;
+      padding: 0;
+    }
+
+    header {
+      background: var(--card-bg);
+      padding: 20px 40px;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 30px;
+    }
+
+    header h1 {
+      margin: 0;
+      font-size: 1.8rem;
+      color: var(--secondary);
+    }
+
+    .status-badge {
+      padding: 8px 16px;
+      border-radius: 20px;
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+
+    .status-loading {
+      background: #f39c12;
+      color: #fff;
+    }
+
+    .status-success {
+      background: var(--gemini-color);
+      color: #fff;
+    }
+
+    .status-error {
+      background: var(--edge-color);
+      color: #fff;
+    }
+
+    .container {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(450px, 1fr));
+      gap: 30px;
+      margin-bottom: 40px;
+    }
+
+    .card {
+      background: var(--card-bg);
+      border-radius: 12px;
+      padding: 25px;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.03);
+      border: 1px solid var(--border-color);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
+    }
+
+    .card-header {
+      margin-bottom: 20px;
+      border-bottom: 1px solid var(--border-color);
+      padding-bottom: 10px;
+    }
+
+    .card-title {
+      font-size: 1.2rem;
+      font-weight: 600;
+      color: var(--secondary);
+      margin: 0 0 5px 0;
+    }
+
+    .card-subtitle {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    .chart-container {
+      position: relative;
+      height: 350px;
+      width: 100%;
+    }
+
+    .footer-note {
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.9rem;
+      margin-top: 20px;
+      padding-bottom: 40px;
+    }
+
+    /* Fallback for local file protocol */
+    .file-input-wrapper {
+      display: none;
+      background: #fff;
+      padding: 20px;
+      border-radius: 8px;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+      margin-bottom: 30px;
+      text-align: center;
+    }
+
+    .file-input-wrapper.visible {
+      display: block;
+    }
+
+    /* Table styles */
+    .metrics-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9rem;
+      text-align: left;
+    }
+
+    .metrics-table th,
+    .metrics-table td {
+      padding: 12px 15px;
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .metrics-table th {
+      background-color: #f1f4f8;
+      font-weight: 600;
+      color: var(--secondary);
+    }
+
+    .metrics-table tbody tr:hover {
+      background-color: #f8fafd;
+    }
+  </style>
+</head>
+
+<body>
+
+  <header>
+    <h1>OpenEDA Benchmark Dashboard</h1>
+    <div id="statusIndicator" class="status-badge status-loading">Carregando dados...</div>
+  </header>
+
+  <div class="container">
+    <div id="localFallback" class="file-input-wrapper">
+      <p style="margin-top: 0; color: #e74c3c;"><strong>Aviso de Segurança (CORS):</strong> Como o arquivo HTML está
+        sendo acessado via protocolo <code>file://</code>, não é possível ler o manifesto automaticamente.</p>
+      <p>Por favor, selecione o arquivo <strong>results_manifest.json</strong> manualmente:</p>
+      <input type="file" id="manifestFile" accept=".json">
+    </div>
+
+    <div class="grid">
+      <!-- Chart 1: Acc-P -->
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title">Acurácia Proativa (Acc-P)</h2>
+          <div class="card-subtitle">Percentual de acertos (assistência proativa correta)</div>
+        </div>
+        <div class="chart-container">
+          <canvas id="accChart"></canvas>
+        </div>
+      </div>
+
+      <!-- Chart 2: Latency -->
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title">Latência Média Operacional</h2>
+          <div class="card-subtitle">Tempo médio para tomada de decisão (segundos)</div>
+        </div>
+        <div class="chart-container">
+          <canvas id="latencyChart"></canvas>
+        </div>
+      </div>
+
+      <!-- Chart 3: FD vs MD -->
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title">Erros: Falsas Detecções vs Perdidas</h2>
+          <div class="card-subtitle">Compara Falsos Positivos (FD) e Falsos Negativos (MD)</div>
+        </div>
+        <div class="chart-container">
+          <canvas id="errorChart"></canvas>
+        </div>
+      </div>
+
+      <!-- Chart 4: Tokens Cost -->
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title">Consumo de Tokens (Custo)</h2>
+          <div class="card-subtitle">Volume total de tokens de entrada exigidos pelo modelo</div>
+        </div>
+        <div class="chart-container">
+          <canvas id="tokenChart"></canvas>
+        </div>
+      </div>
+    </div>
+
+    <!-- Table Row -->
+    <div class="card" style="margin-top: 30px;">
+      <div class="card-header">
+        <h2 class="card-title">Métricas Detalhadas</h2>
+        <div class="card-subtitle">Visão tabular consolidada de todas as métricas geradas</div>
+      </div>
+      <div style="overflow-x: auto;">
+        <table class="metrics-table" id="metricsTable">
+          <thead>
+            <tr>
+              <th>Baseline</th>
+              <th>Backend</th>
+              <th>Acc-P (%)</th>
+              <th>MD (FN)</th>
+              <th>FD (FP)</th>
+              <th>Precision</th>
+              <th>Recall</th>
+              <th>F1 Score</th>
+              <th>Acc-Args</th>
+              <th>Latency (s)</th>
+              <th>Input Tokens</th>
+              <th>Output Tokens</th>
+            </tr>
+          </thead>
+          <tbody>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="footer-note">
+      Gerado automaticamente a partir de <strong>results_manifest.json</strong> para comparação científica (Cloud vs
+      Edge).
+    </div>
+  </div>
+
+  <script>
+    // Configurações globais Chart.js
+    Chart.defaults.font.family = "'Inter', sans-serif";
+    Chart.defaults.color = '#7f8c8d';
+    Chart.defaults.scale.grid.color = '#ecf0f1';
+
+    const BASELINES = ['naive', 'opencha', 'contextagent', 'openeda'];
+    const BASELINE_LABELS = {
+      'naive': 'Naive',
+      'opencha': 'OpenCHA',
+      'contextagent': 'ContextAgent',
+      'openeda': 'OpenEDA'
+    };
+
+    let chartInstances = {};
+
+    function updateStatus(message, type) {
+      const el = document.getElementById('statusIndicator');
+      el.textContent = message;
+      el.className = `status-badge status-${type}`;
+    }
+
+    function showLocalFallback() {
+      document.getElementById('localFallback').classList.add('visible');
+      updateStatus("Requer ação manual", "error");
+    }
+
+    async function loadData() {
+      try {
+        // Tenta carregar o manifesto localmente assumindo um servidor web
+        const response = await fetch('results_manifest.json');
+        if (!response.ok) {
+          throw new Error('Não foi possível carregar o manifesto via fetch.');
+        }
+        const data = await response.json();
+        processData(data);
+        updateStatus("Dados sincronizados", "success");
+      } catch (e) {
+        console.warn("Erro ao fazer fetch do JSON. Provavelmente problema de CORS em file://", e);
+        // Exibe fallback para carregar via input[type=file]
+        showLocalFallback();
+      }
+    }
+
+    // Tratamento para arquivo manual
+    document.getElementById('manifestFile').addEventListener('change', function (e) {
+      const file = e.target.files[0];
+      if (!file) return;
+
+      const reader = new FileReader();
+      reader.onload = function (evt) {
+        try {
+          const data = JSON.parse(evt.target.result);
+          processData(data);
+          updateStatus("Arquivo carregado com sucesso", "success");
+          document.getElementById('localFallback').classList.remove('visible');
+        } catch (err) {
+          alert("Erro ao ler o arquivo JSON.");
+          updateStatus("Erro no JSON", "error");
+        }
+      };
+      reader.readAsText(file);
+    });
+
+    function processData(manifest) {
+      // Estruturar dados para [Baseline] -> { gemini: stats, edge: stats }
+      const parsedData = {};
+
+      Object.values(manifest).forEach(entry => {
+        let bl = entry.baseline.toLowerCase();
+        const backend = entry.backend.toLowerCase();
+
+        if (!parsedData[bl]) {
+          parsedData[bl] = { gemini: null, edge: null };
+        }
+        parsedData[bl][backend] = entry.summary;
+      });
+
+      // Renderizar os gráficos
+      const activeBaselines = Object.keys(parsedData).sort();
+      const labels = activeBaselines.map(bl => BASELINE_LABELS[bl] || bl);
+
+      renderAccChart(activeBaselines, labels, parsedData);
+      renderLatencyChart(activeBaselines, labels, parsedData);
+      renderErrorChart(activeBaselines, labels, parsedData);
+      renderTokenChart(activeBaselines, labels, parsedData);
+      renderTable(manifest);
+    }
+
+    function renderTable(manifest) {
+      const tbody = document.querySelector('#metricsTable tbody');
+      tbody.innerHTML = '';
+
+      const entries = Object.values(manifest).sort((a, b) => {
+        if (a.baseline !== b.baseline) return a.baseline.localeCompare(b.baseline);
+        return a.backend.localeCompare(b.backend);
+      });
+
+      entries.forEach(entry => {
+        const tr = document.createElement('tr');
+        const s = entry.summary;
+
+        tr.innerHTML = `
+          <td><strong>${(BASELINE_LABELS[entry.baseline.toLowerCase()] || entry.baseline)}</strong></td>
+          <td>${entry.backend.toUpperCase()}</td>
+          <td>${(s.proactive_assistance.acc_p * 100).toFixed(2)}%</td>
+          <td>${s.proactive_assistance.md}</td>
+          <td>${s.proactive_assistance.fd}</td>
+          <td>${(s.tool_calling.precision * 100).toFixed(2)}%</td>
+          <td>${(s.tool_calling.recall * 100).toFixed(2)}%</td>
+          <td>${(s.tool_calling.f1_score * 100).toFixed(2)}%</td>
+          <td>${(s.tool_calling.acc_args * 100).toFixed(2)}%</td>
+          <td>${s.operational.avg_latency_s.toFixed(2)}</td>
+          <td>${s.operational.total_input_tokens}</td>
+          <td>${s.operational.total_output_tokens}</td>
+        `;
+        tbody.appendChild(tr);
+      });
+    }
+
+    function destroyChart(id) {
+      if (chartInstances[id]) {
+        chartInstances[id].destroy();
+      }
+    }
+
+    function extractMetric(activeBaselines, data, backend, extractFn) {
+      return activeBaselines.map(bl => {
+        const item = data[bl][backend];
+        return item ? extractFn(item) : 0;
+      });
+    }
+
+    function renderAccChart(activeBaselines, labels, data) {
+      destroyChart('accChart');
+      const ctx = document.getElementById('accChart').getContext('2d');
+
+      const geminiData = extractMetric(activeBaselines, data, 'gemini', s => s.proactive_assistance.acc_p * 100);
+      const edgeData = extractMetric(activeBaselines, data, 'edge', s => s.proactive_assistance.acc_p * 100);
+
+      chartInstances['accChart'] = new Chart(ctx, {
+        type: 'bar',
+        data: {
+          labels: labels,
+          datasets: [
+            { label: 'Gemini (Cloud)', data: geminiData, backgroundColor: '#2ecc71', borderRadius: 4 },
+            { label: 'Ollama (Edge)', data: edgeData, backgroundColor: '#e74c3c', borderRadius: 4 }
+          ]
+        },
+        options: {
+          responsive: true, maintainAspectRatio: false,
+          scales: { y: { beginAtZero: true, max: 100, title: { display: true, text: 'Acurácia (%)' } } }
+        }
+      });
+    }
+
+    function renderLatencyChart(activeBaselines, labels, data) {
+      destroyChart('latencyChart');
+      const ctx = document.getElementById('latencyChart').getContext('2d');
+
+      const geminiData = extractMetric(activeBaselines, data, 'gemini', s => s.operational.avg_latency_s);
+      const edgeData = extractMetric(activeBaselines, data, 'edge', s => s.operational.avg_latency_s);
+
+      chartInstances['latencyChart'] = new Chart(ctx, {
+        type: 'bar',
+        data: {
+          labels: labels,
+          datasets: [
+            { label: 'Gemini (Cloud)', data: geminiData, backgroundColor: '#2ecc71', borderRadius: 4 },
+            { label: 'Ollama (Edge)', data: edgeData, backgroundColor: '#e74c3c', borderRadius: 4 }
+          ]
+        },
+        options: {
+          responsive: true, maintainAspectRatio: false,
+          scales: { y: { beginAtZero: true, title: { display: true, text: 'Segundos' } } }
+        }
+      });
+    }
+
+    function renderErrorChart(activeBaselines, labels, data) {
+      destroyChart('errorChart');
+      const ctx = document.getElementById('errorChart').getContext('2d');
+
+      // Neste grafico, podemos mostrar a soma ou empilhar FD e MD
+      // Para manter simples, vamos mostrar a média total de erros (FD + MD) por backend, 
+      // ou se quisermos separar, fazemos um grafico especifico para o melhor modelo.
+      // Aqui faremos FD e MD empilhados para Gemini e Edge.
+
+      const geminiFD = extractMetric(activeBaselines, data, 'gemini', s => s.proactive_assistance.fd);
+      const geminiMD = extractMetric(activeBaselines, data, 'gemini', s => s.proactive_assistance.md);
+
+      const edgeFD = extractMetric(activeBaselines, data, 'edge', s => s.proactive_assistance.fd);
+      const edgeMD = extractMetric(activeBaselines, data, 'edge', s => s.proactive_assistance.md);
+
+      chartInstances['errorChart'] = new Chart(ctx, {
+        type: 'bar',
+        data: {
+          labels: labels,
+          datasets: [
+            { label: 'Gemini - Falsos Positivos', data: geminiFD, backgroundColor: 'rgba(46, 204, 113, 0.5)', stack: 'gemini', borderColor: '#2ecc71', borderWidth: 1 },
+            { label: 'Gemini - Falsos Negativos', data: geminiMD, backgroundColor: '#2ecc71', stack: 'gemini' },
+            { label: 'Edge - Falsos Positivos', data: edgeFD, backgroundColor: 'rgba(231, 76, 60, 0.5)', stack: 'edge', borderColor: '#e74c3c', borderWidth: 1 },
+            { label: 'Edge - Falsos Negativos', data: edgeMD, backgroundColor: '#e74c3c', stack: 'edge' }
+          ]
+        },
+        options: {
+          responsive: true, maintainAspectRatio: false,
+          scales: {
+            x: { stacked: true },
+            y: { stacked: true, beginAtZero: true, title: { display: true, text: 'Quantidade de Erros' } }
+          }
+        }
+      });
+    }
+
+    function renderTokenChart(activeBaselines, labels, data) {
+      destroyChart('tokenChart');
+      const ctx = document.getElementById('tokenChart').getContext('2d');
+
+      const geminiData = extractMetric(activeBaselines, data, 'gemini', s => s.operational.total_input_tokens);
+      const edgeData = extractMetric(activeBaselines, data, 'edge', s => s.operational.total_input_tokens);
+
+      chartInstances['tokenChart'] = new Chart(ctx, {
+        type: 'bar',
+        data: {
+          labels: labels,
+          datasets: [
+            { label: 'Gemini (Cloud)', data: geminiData, backgroundColor: '#2ecc71', borderRadius: 4 },
+            { label: 'Ollama (Edge)', data: edgeData, backgroundColor: '#e74c3c', borderRadius: 4 }
+          ]
+        },
+        options: {
+          responsive: true, maintainAspectRatio: false,
+          scales: { y: { beginAtZero: true, title: { display: true, text: 'Total de Tokens de Entrada' } } }
+        }
+      });
+    }
+
+    // Inicia carregamento ao abrir a página
+    window.addEventListener('DOMContentLoaded', loadData);
+
+  </script>
+</body>
+
+</html>

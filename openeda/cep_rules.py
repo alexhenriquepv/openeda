@@ -1,3 +1,4 @@
+import re
 from typing import List
 from .models import Event
 
@@ -5,31 +6,42 @@ class CEPEngine:
     @staticmethod
     def evaluate(events: List[Event]) -> bool:
         """
-        Evaluates a sequence of events.
-        Returns True if the sequence triggers a decision (e.g. STOP, anomaly, out of order).
+        Avalia uma sequência de eventos sensoriais.
+        Retorna True apenas quando a sequência atinge um fechamento de janela ou condição crítica
+        (ex: STOP, anomalia explícita, erro, interrupção, timeout).
         """
         if not events:
             return False
-            
+
         latest_event = events[-1]
-        payload_str = str(latest_event.payload).upper()
         
-        # Trigger on STOP
-        if "STOP" in payload_str:
+        # Extrai a carga útil de sensores sem incluir chaves como 'patient_id'
+        if isinstance(latest_event.payload, dict):
+            raw = str(latest_event.payload.get("raw_payload", "")) + " " + " ".join(latest_event.payload.get("contexts", []))
+        else:
+            raw = str(latest_event.payload)
+
+        raw_upper = raw.upper()
+
+        # 1. Gatilho de fim de atividade (STOP)
+        if "STOP" in raw_upper:
+            return True
+
+        # 2. Gatilhos de interrupções, anomalias e erros explícitos
+        if "INTERRUPTION" in raw_upper or "ERROR" in raw_upper or "MICROSLIP" in raw_upper:
+            return True
+
+        # 3. Fora de sequência, desvio temporal ou marcador CASIT/CASAS 'IE' (Interruption Error)
+        if "OUT OF ORDER" in raw_upper:
             return True
             
-        # Trigger on explicit interruptions or anomalies
-        if "INTERRUPTION" in payload_str or "ERROR" in payload_str:
+        if re.search(r'\b(IE|EARLY|LATE)\b', raw_upper):
             return True
-            
-        # Add out-of-sequence detection logic here
-        if "OUT OF ORDER" in payload_str or "EARLY" in payload_str or "LATE" in payload_str or "IE" in payload_str:
-            return True
-            
-        # Trigger if task is taking too long (timeout)
+
+        # 4. Timeout da tarefa (se a janela de eventos se estender por mais de 30 minutos)
         if len(events) > 1:
             duration = (latest_event.timestamp - events[0].timestamp).total_seconds()
-            if duration > 1800: # 30 minutes timeout
+            if duration > 1800:
                 return True
-                
+
         return False

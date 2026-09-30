@@ -41,6 +41,9 @@ class ProcessingLayer:
         
         task = self.registry.get_processing_task(task_name)
         if not task:
+            task = self.registry.get_processing_task("*")
+            
+        if not task:
             from .models import TaskResult
             result = TaskResult(features={"event_count": len(self.task_buffers[task_name]), "latest_event": event.payload})
         else:

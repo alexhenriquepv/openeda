@@ -170,3 +170,10 @@ cython_debug/
 .Trashes
 ehthumbs.db
 Thumbs.db
+
+/laboratory/.chroma_db
+/laboratory/results/*.json
+/laboratory/results/*.csv
+/laboratory/results/*_trace.html
+/laboratory/sample-dataset/
+.chroma_db
