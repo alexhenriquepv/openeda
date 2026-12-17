@@ -1,0 +1,13 @@
+{
+  "change_scope": "Only knowledge.py analog mapping and associated prompt limitation text; no architecture, runner, evaluator or module added.",
+  "before_sha256": "79390d2aa92ff7df48eb823b4a5d65b2fcf14eb30792eb2173c8aacd89977b8f",
+  "after_sha256": "afef7f3d867d0b578fa5d71b8d7f9feb1193c6e3ae0b07f0e1db73bff92b1038",
+  "source": "https://eecs.wsu.edu/~cook/pubs/aaai11w1.pdf",
+  "figure": 2,
+  "pdf_page": 3,
+  "raw_analog_values_unchanged": true,
+  "threshold_added": false,
+  "historical_runs_unchanged": true,
+  "new_model_queries": 0,
+  "validation_marker": "Preserved historical marker. Fingerprint intentionally stale; real runs remain blocked pending future protocol validation."
+}

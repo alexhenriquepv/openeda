@@ -1,0 +1,27 @@
+{
+  "task": "har-episodic-v1",
+  "tests_passed": 47,
+  "test_failures": 0,
+  "mock_rows": 80,
+  "mock_queries": 120,
+  "real_inferences": 0,
+  "source_frameworks_match_legacy_run": true,
+  "code_fingerprint": "1db8a8bb88fb7ce2c1cdaea94e09a9b9fa09d0b69e8f0631f68720ffcc9c4ef6",
+  "mock_run": "/Users/alex.paiva/Documents/artigo/avaliacao_adl_with_errors/results/20261217T023854Z-a5ec409c",
+  "class_support": {
+    "1": 4,
+    "2": 4,
+    "3": 4,
+    "4": 4,
+    "5": 4
+  },
+  "condition_support": {
+    "adl_noerror": 10,
+    "adl_error": 10
+  },
+  "presentation_seed": 42,
+  "same_order_for_all_approaches": true,
+  "all_requests_audited_for_leaks": true,
+  "conventional_controls_sha256": "a8b8df1d568b1c70ca12d5624d471b48b585b368b2219012d9fe56e9acdb0ba9",
+  "deviation_source_snapshot": "results/desvios_preservados/implementacao_desvios_antes_har.zip"
+}

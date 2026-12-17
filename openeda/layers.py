@@ -24,44 +24,51 @@ class ProcessingLayer:
 
     async def process(self, event: Event) -> Optional[TaskResult]:
         from .cep_rules import CEPEngine
-        task_name = event.task_name
-        
-        if task_name not in self.task_buffers:
-            self.task_buffers[task_name] = []
-            
-        self.task_buffers[task_name].append(event)
-        
-        # Evaluate window with CEPEngine
-        should_trigger = CEPEngine.evaluate(self.task_buffers[task_name])
-        
+        import time
+        started = time.perf_counter()
+        payload = event.payload if isinstance(event.payload, dict) else {}
+        key = (payload.get("patient_id"), payload.get("session_id"),
+               event.task_name, payload.get("activity_id", event.task_name))
+        # A participant/session transition closes stale windows. The stream is ordered.
+        scope = key[:2]
+        if getattr(self, "_scope", scope) != scope:
+            self.task_buffers.clear()
+        self._scope = scope
+        if payload.get("activity_start"):
+            for stale in list(self.task_buffers):
+                if stale[:3] == key[:3]:
+                    self.task_buffers.pop(stale)
+        window = self.task_buffers.setdefault(key, [])
+        window.append(event)
+        if len(window) > 2048:
+            del window[:-2048]
+        task = self.registry.get_processing_task(event.task_name) or self.registry.get_processing_task("*")
+        # State must observe every event, including those filtered by CEP.
+        result = await task.process(event) if task else TaskResult(
+            features={"event_count": len(window), "latest_event": event.payload})
+        should_trigger = CEPEngine.evaluate(window, rule=getattr(task, "cep_rule", None))
+        if should_trigger or payload.get("activity_stop"):
+            self.task_buffers.pop(key, None)
+        processing_s = time.perf_counter() - started
+        self.last_stage_timings = {"processing_s": processing_s, "rag_s": 0.0}
         if not should_trigger:
             return None
-            
-        print(f"[ProcessingLayer] Window triggered for task: {task_name} with {len(self.task_buffers[task_name])} events")
-        
-        task = self.registry.get_processing_task(task_name)
-        if not task:
-            task = self.registry.get_processing_task("*")
-            
-        if not task:
-            from .models import TaskResult
-            result = TaskResult(features={"event_count": len(self.task_buffers[task_name]), "latest_event": event.payload})
-        else:
-            result = await task.process(event)
-            
-        # Clear buffer after processing
-        self.task_buffers[task_name] = []
-        
-        # Enrich with RAG
         if self.rag:
-            query = f"{event.task_name}: {event.payload}"
-            result.knowledge = await self.rag.retrieve(query)
-            
-        # Enrich with History
+            started = time.perf_counter()
+            current = result.features.get("current_event")
+            query = json.dumps(current, ensure_ascii=False) if current else f"{event.task_name}: {payload.get('raw_payload', event.payload)}"
+            scoped_retrieve = getattr(self.rag, "retrieve_for_event", None)
+            if callable(scoped_retrieve):
+                result.knowledge, result.retrieval_metadata = await scoped_retrieve(query, payload.get("patient_id"))
+            else:
+                result.knowledge = await self.rag.retrieve(query)
+                result.retrieval_metadata = {"provider": type(self.rag).__name__, "scope_verified": False}
+            self.last_stage_timings["rag_s"] = time.perf_counter() - started
         if self.history:
             recent_actions = await self.history.get_recent(5)
-            result.history = recent_actions
-            
+            result.history = [a for a in recent_actions if a.get("patient_id") == payload.get("patient_id")
+                              and a.get("session_id") == payload.get("session_id")]
+        result.stage_timings = dict(self.last_stage_timings)
         return result
 
 class PlanningLayer:
@@ -87,7 +94,7 @@ class PlanningLayer:
             "features": result.features,
             "knowledge": result.knowledge,
             "history": result.history
-        }, indent=2)
+        }, separators=(",", ":"))
 
 class ActionLayer:
     def __init__(self, registry: TaskRegistry, history: Optional[HistoryProvider] = None):

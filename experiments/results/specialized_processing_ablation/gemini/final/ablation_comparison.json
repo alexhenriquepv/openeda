@@ -1,0 +1,349 @@
+{
+  "task": "har-actions-direct-v3",
+  "set": "final",
+  "episodes": 200,
+  "participants": 40,
+  "separate_runs": true,
+  "openeda_dir": "results/architecture_comparison/gemini/final",
+  "openeda_nosp_dir": "results/specialized_processing_ablation/gemini/final",
+  "OpenEDA": {
+    "summary": {
+      "expected": 200,
+      "recorded": 200,
+      "valid_responses": 200,
+      "valid_response_rate": 1.0,
+      "classified": 200,
+      "coverage": 1.0,
+      "indeterminate": 0,
+      "indeterminate_rate": 0.0,
+      "failures_or_missing": 0,
+      "accuracy_classified_only": 0.635,
+      "correct_over_all_expected": 0.635,
+      "precision_macro": 0.6867770264376839,
+      "recall_macro": 0.635,
+      "f1_macro": 0.5898271733757147,
+      "confusion_matrix": {
+        "labels": [
+          "making_phone_call",
+          "washing_hands",
+          "preparing_food",
+          "eating_and_medication",
+          "cleaning_utensils"
+        ],
+        "true_rows_predicted_columns": [
+          [
+            40,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            2,
+            32,
+            5,
+            0,
+            1
+          ],
+          [
+            0,
+            0,
+            40,
+            0,
+            0
+          ],
+          [
+            0,
+            7,
+            28,
+            5,
+            0
+          ],
+          [
+            0,
+            2,
+            19,
+            9,
+            10
+          ]
+        ]
+      },
+      "per_class": {
+        "making_phone_call": {
+          "expected_support": 40,
+          "classified_support": 40,
+          "correct": 40,
+          "precision": 0.9523809523809523,
+          "recall_classified_only": 1.0,
+          "f1": 0.975609756097561,
+          "correct_over_all_class_episodes": 1.0
+        },
+        "washing_hands": {
+          "expected_support": 40,
+          "classified_support": 40,
+          "correct": 32,
+          "precision": 0.7804878048780488,
+          "recall_classified_only": 0.8,
+          "f1": 0.7901234567901234,
+          "correct_over_all_class_episodes": 0.8
+        },
+        "preparing_food": {
+          "expected_support": 40,
+          "classified_support": 40,
+          "correct": 40,
+          "precision": 0.43478260869565216,
+          "recall_classified_only": 1.0,
+          "f1": 0.6060606060606061,
+          "correct_over_all_class_episodes": 1.0
+        },
+        "eating_and_medication": {
+          "expected_support": 40,
+          "classified_support": 40,
+          "correct": 5,
+          "precision": 0.35714285714285715,
+          "recall_classified_only": 0.125,
+          "f1": 0.18518518518518517,
+          "correct_over_all_class_episodes": 0.125
+        },
+        "cleaning_utensils": {
+          "expected_support": 40,
+          "classified_support": 40,
+          "correct": 10,
+          "precision": 0.9090909090909091,
+          "recall_classified_only": 0.25,
+          "f1": 0.39215686274509803,
+          "correct_over_all_class_episodes": 0.25
+        }
+      },
+      "logical_queries": 200,
+      "attempts": 200,
+      "input_tokens": 439878,
+      "output_tokens": 10812,
+      "processing_s": 0.08636468939948827,
+      "inference_s": 166.0825219550752,
+      "wall_s_sum": 167.85362171632005,
+      "missing_usage_responses": 0,
+      "action_execution": {
+        "selected_requests": 200,
+        "no_action": 0,
+        "arguments_valid": 200,
+        "arguments_invalid": 0,
+        "argument_valid_rate": 1.0,
+        "technical_attempts": 200,
+        "technical_successes": 200,
+        "technical_success_rate": 1.0,
+        "invalid_argument_blocks": 0,
+        "execution_failed_or_unknown": 0,
+        "selected_without_successful_execution": 0
+      }
+    },
+    "decision_context_size": {
+      "count": 200,
+      "total_bytes": 1379073,
+      "mean_bytes": 6895.365,
+      "median_bytes": 6664.0,
+      "min_bytes": 5607,
+      "max_bytes": 10604
+    },
+    "total_tokens": 450690,
+    "estimated_usd": 0.048312600000000004
+  },
+  "OpenEDA-NoSP": {
+    "summary": {
+      "expected": 200,
+      "recorded": 200,
+      "valid_responses": 200,
+      "valid_response_rate": 1.0,
+      "classified": 200,
+      "coverage": 1.0,
+      "indeterminate": 0,
+      "indeterminate_rate": 0.0,
+      "failures_or_missing": 0,
+      "accuracy_classified_only": 0.465,
+      "correct_over_all_expected": 0.465,
+      "precision_macro": 0.3093889257992902,
+      "recall_macro": 0.465,
+      "f1_macro": 0.36222101715099897,
+      "confusion_matrix": {
+        "labels": [
+          "making_phone_call",
+          "washing_hands",
+          "preparing_food",
+          "eating_and_medication",
+          "cleaning_utensils"
+        ],
+        "true_rows_predicted_columns": [
+          [
+            37,
+            0,
+            3,
+            0,
+            0
+          ],
+          [
+            6,
+            0,
+            28,
+            0,
+            6
+          ],
+          [
+            0,
+            0,
+            34,
+            0,
+            6
+          ],
+          [
+            0,
+            0,
+            22,
+            0,
+            18
+          ],
+          [
+            4,
+            0,
+            14,
+            0,
+            22
+          ]
+        ]
+      },
+      "per_class": {
+        "making_phone_call": {
+          "expected_support": 40,
+          "classified_support": 40,
+          "correct": 37,
+          "precision": 0.7872340425531915,
+          "recall_classified_only": 0.925,
+          "f1": 0.8505747126436781,
+          "correct_over_all_class_episodes": 0.925
+        },
+        "washing_hands": {
+          "expected_support": 40,
+          "classified_support": 40,
+          "correct": 0,
+          "precision": 0.0,
+          "recall_classified_only": 0.0,
+          "f1": 0.0,
+          "correct_over_all_class_episodes": 0.0
+        },
+        "preparing_food": {
+          "expected_support": 40,
+          "classified_support": 40,
+          "correct": 34,
+          "precision": 0.33663366336633666,
+          "recall_classified_only": 0.85,
+          "f1": 0.48226950354609927,
+          "correct_over_all_class_episodes": 0.85
+        },
+        "eating_and_medication": {
+          "expected_support": 40,
+          "classified_support": 40,
+          "correct": 0,
+          "precision": 0.0,
+          "recall_classified_only": 0.0,
+          "f1": 0.0,
+          "correct_over_all_class_episodes": 0.0
+        },
+        "cleaning_utensils": {
+          "expected_support": 40,
+          "classified_support": 40,
+          "correct": 22,
+          "precision": 0.4230769230769231,
+          "recall_classified_only": 0.55,
+          "f1": 0.4782608695652174,
+          "correct_over_all_class_episodes": 0.55
+        }
+      },
+      "logical_queries": 200,
+      "attempts": 200,
+      "input_tokens": 534409,
+      "output_tokens": 10099,
+      "processing_s": 0.020404026785399765,
+      "inference_s": 179.84228058421286,
+      "wall_s_sum": 181.31133184127975,
+      "missing_usage_responses": 0,
+      "action_execution": {
+        "selected_requests": 200,
+        "no_action": 0,
+        "arguments_valid": 200,
+        "arguments_invalid": 0,
+        "argument_valid_rate": 1.0,
+        "technical_attempts": 200,
+        "technical_successes": 200,
+        "technical_success_rate": 1.0,
+        "invalid_argument_blocks": 0,
+        "execution_failed_or_unknown": 0,
+        "selected_without_successful_execution": 0
+      }
+    },
+    "decision_context_size": {
+      "count": 200,
+      "total_bytes": 1514119,
+      "mean_bytes": 7570.595,
+      "median_bytes": 6880.0,
+      "min_bytes": 5642,
+      "max_bytes": 16898
+    },
+    "total_tokens": 544508,
+    "estimated_usd": 0.0574805
+  },
+  "relative_change_OpenEDA_vs_NoSP": {
+    "context_mean_bytes_pct": -0.08919114019439693,
+    "input_tokens_pct": -0.1768888622758973,
+    "output_tokens_pct": 0.07060104960887216,
+    "total_tokens_pct": -0.1722986622786075,
+    "estimated_usd_pct": -0.15949582902027631,
+    "inference_s_pct": -0.07651014313452566
+  },
+  "paired_contingency": {
+    "both_correct": 72,
+    "openeda_only_correct": 55,
+    "openeda_nosp_only_correct": 21,
+    "both_wrong": 52
+  },
+  "cluster_bootstrap_95ci": {
+    "bootstrap_samples": 10000,
+    "seed": 42,
+    "OpenEDA": {
+      "accuracy": 0.635,
+      "accuracy_ci95": [
+        0.595,
+        0.675
+      ],
+      "f1_macro": 0.5898271733757147,
+      "f1_macro_ci95": [
+        0.5388665325285044,
+        0.6371767775272318
+      ]
+    },
+    "OpenEDA-NoSP": {
+      "accuracy": 0.465,
+      "accuracy_ci95": [
+        0.425,
+        0.505
+      ],
+      "f1_macro": 0.36222101715099897,
+      "f1_macro_ci95": [
+        0.3281045957630101,
+        0.394010434010434
+      ]
+    },
+    "difference_OpenEDA_minus_NoSP": {
+      "delta_accuracy": 0.16999999999999998,
+      "delta_accuracy_ci95": [
+        0.10999999999999999,
+        0.23000000000000004
+      ],
+      "delta_accuracy_p": 0.0,
+      "delta_f1_macro": 0.2276061562247157,
+      "delta_f1_macro_ci95": [
+        0.1623035133687329,
+        0.29078270710181114
+      ],
+      "delta_f1_macro_p": 0.0
+    }
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "tests": 26,
+  "mock_rows": 40,
+  "mock_queries": 60,
+  "real_inferences": 0,
+  "fingerprint_matches": true,
+  "source_hashes_match": true,
+  "data_hash_matches": true,
+  "mock_run": "/Users/alex.paiva/Documents/artigo/avaliacao_adl_with_errors/results/20261217T020017Z-3908c50f",
+  "documentation_conflict": "AD1-A and AD1-C unresolved; documented for all approaches"
+}

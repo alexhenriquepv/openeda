@@ -1,0 +1,402 @@
+[
+  {
+    "id": "ep0c505468a35e",
+    "original_id": "adl_noerror/p04.t1.csv",
+    "activity": 1,
+    "count": 47,
+    "duration": 125.112181,
+    "sensors": {
+      "asterisk": {
+        "count": 2,
+        "first_t": 67.399459,
+        "last_t": 114.399459,
+        "last_observed": "END",
+        "value_counts": {
+          "START": 1,
+          "END": 1
+        },
+        "ordered_transitions": [
+          {
+            "t": 67.399459,
+            "value": "START"
+          },
+          {
+            "t": 114.399459,
+            "value": "END"
+          }
+        ],
+        "transition_intervals_s": [
+          47.0
+        ]
+      },
+      "I08": {
+        "count": 2,
+        "first_t": 11.97746,
+        "last_t": 119.953858,
+        "last_observed": "PRESENT",
+        "value_counts": {
+          "ABSENT": 1,
+          "PRESENT": 1
+        },
+        "ordered_transitions": [
+          {
+            "t": 11.97746,
+            "value": "ABSENT"
+          },
+          {
+            "t": 119.953858,
+            "value": "PRESENT"
+          }
+        ],
+        "transition_intervals_s": [
+          107.976398
+        ]
+      }
+    }
+  },
+  {
+    "id": "epef83f25136c0",
+    "original_id": "adl_error/p17.t1.csv",
+    "activity": 1,
+    "count": 30,
+    "duration": 112.667734,
+    "sensors": {
+      "asterisk": {
+        "count": 2,
+        "first_t": 77.529484,
+        "last_t": 108.529484,
+        "last_observed": "END",
+        "value_counts": {
+          "START": 1,
+          "END": 1
+        },
+        "ordered_transitions": [
+          {
+            "t": 77.529484,
+            "value": "START"
+          },
+          {
+            "t": 108.529484,
+            "value": "END"
+          }
+        ],
+        "transition_intervals_s": [
+          31.0
+        ]
+      }
+    }
+  },
+  {
+    "id": "ep03360692511c",
+    "original_id": "adl_noerror/p43.t2.csv",
+    "activity": 2,
+    "count": 18,
+    "duration": 28.36086,
+    "sensors": {
+      "AD1-B": {
+        "count": 5,
+        "first_t": 7.97284,
+        "last_t": 26.27714,
+        "last_observed": "0.092228",
+        "numeric": {
+          "first": {
+            "t": 7.97284,
+            "value": 0.0355865
+          },
+          "last": {
+            "t": 26.27714,
+            "value": 0.092228
+          },
+          "min": 0.0355865,
+          "max": 0.535594,
+          "mean": 0.2974499,
+          "population_sd": 0.19982046,
+          "threshold": null
+        }
+      }
+    }
+  },
+  {
+    "id": "ep44417df3c8b0",
+    "original_id": "adl_error/p27.t2.csv",
+    "activity": 2,
+    "count": 21,
+    "duration": 43.970777,
+    "sensors": {
+      "AD1-B": {
+        "count": 7,
+        "first_t": 10.707877,
+        "last_t": 43.970777,
+        "last_observed": "0.283676",
+        "numeric": {
+          "first": {
+            "t": 10.707877,
+            "value": 0.0344927
+          },
+          "last": {
+            "t": 43.970777,
+            "value": 0.283676
+          },
+          "min": 0.0344927,
+          "max": 0.304458,
+          "mean": 0.24119239,
+          "population_sd": 0.08613135,
+          "threshold": null
+        }
+      }
+    }
+  },
+  {
+    "id": "ep94f086bed529",
+    "original_id": "adl_noerror/p04.t3.csv",
+    "activity": 3,
+    "count": 90,
+    "duration": 354.167968,
+    "sensors": {
+      "AD1-A": {
+        "count": 17,
+        "first_t": 67.883749,
+        "last_t": 353.429749,
+        "last_observed": "2.88004",
+        "numeric": {
+          "first": {
+            "t": 67.883749,
+            "value": 2.81801
+          },
+          "last": {
+            "t": 353.429749,
+            "value": 2.88004
+          },
+          "min": 2.81801,
+          "max": 3.31294,
+          "mean": 3.04521529,
+          "population_sd": 0.12732545,
+          "threshold": null
+        }
+      },
+      "AD1-B": {
+        "count": 3,
+        "first_t": 53.282749,
+        "last_t": 59.121449,
+        "last_observed": "0.327036",
+        "numeric": {
+          "first": {
+            "t": 53.282749,
+            "value": 0.0522274
+          },
+          "last": {
+            "t": 59.121449,
+            "value": 0.327036
+          },
+          "min": 0.0522274,
+          "max": 0.327036,
+          "mean": 0.1962528,
+          "population_sd": 0.11258022,
+          "threshold": null
+        }
+      }
+    }
+  },
+  {
+    "id": "ep11bcbf235e02",
+    "original_id": "adl_error/p27.t3.csv",
+    "activity": 3,
+    "count": 110,
+    "duration": 395.535194,
+    "sensors": {
+      "AD1-A": {
+        "count": 51,
+        "first_t": 26.928374,
+        "last_t": 395.535194,
+        "last_observed": "2.99942",
+        "numeric": {
+          "first": {
+            "t": 26.928374,
+            "value": 2.81387
+          },
+          "last": {
+            "t": 395.535194,
+            "value": 2.99942
+          },
+          "min": 2.81387,
+          "max": 3.32661,
+          "mean": 3.02906314,
+          "population_sd": 0.11041613,
+          "threshold": null
+        }
+      },
+      "AD1-B": {
+        "count": 4,
+        "first_t": 11.636254,
+        "last_t": 20.600634,
+        "last_observed": "0.0723449",
+        "numeric": {
+          "first": {
+            "t": 11.636254,
+            "value": 0.037149
+          },
+          "last": {
+            "t": 20.600634,
+            "value": 0.0723449
+          },
+          "min": 0.037149,
+          "max": 0.382701,
+          "mean": 0.16421147,
+          "population_sd": 0.13446394,
+          "threshold": null
+        }
+      }
+    }
+  },
+  {
+    "id": "ep5cd266d8ed03",
+    "original_id": "adl_noerror/p43.t4.csv",
+    "activity": 4,
+    "count": 34,
+    "duration": 78.93405,
+    "sensors": {
+      "I06": {
+        "count": 1,
+        "first_t": 3.112028,
+        "last_t": 3.112028,
+        "last_observed": "ABSENT",
+        "value_counts": {
+          "ABSENT": 1
+        },
+        "ordered_transitions": [
+          {
+            "t": 3.112028,
+            "value": "ABSENT"
+          }
+        ],
+        "transition_intervals_s": []
+      },
+      "AD1-C": {
+        "count": 3,
+        "first_t": 8.669198,
+        "last_t": 17.785908,
+        "last_observed": "0.549266",
+        "numeric": {
+          "first": {
+            "t": 8.669198,
+            "value": 0.0320317
+          },
+          "last": {
+            "t": 17.785908,
+            "value": 0.549266
+          },
+          "min": 0.0320317,
+          "max": 0.549266,
+          "mean": 0.28139757,
+          "population_sd": 0.21156495,
+          "threshold": null
+        }
+      }
+    }
+  },
+  {
+    "id": "ep2d2ca0ab20c3",
+    "original_id": "adl_error/p27.t4.csv",
+    "activity": 4,
+    "count": 35,
+    "duration": 278.135282,
+    "sensors": {
+      "AD1-B": {
+        "count": 2,
+        "first_t": 6.49432,
+        "last_t": 12.32152,
+        "last_observed": "0.384732",
+        "numeric": {
+          "first": {
+            "t": 6.49432,
+            "value": 0.0342583
+          },
+          "last": {
+            "t": 12.32152,
+            "value": 0.384732
+          },
+          "min": 0.0342583,
+          "max": 0.384732,
+          "mean": 0.20949515,
+          "population_sd": 0.17523685,
+          "threshold": null
+        }
+      }
+    }
+  },
+  {
+    "id": "ep3345afd55b9b",
+    "original_id": "adl_noerror/p43.t5.csv",
+    "activity": 5,
+    "count": 47,
+    "duration": 167.259996,
+    "sensors": {
+      "I06": {
+        "count": 1,
+        "first_t": 8.166463,
+        "last_t": 8.166463,
+        "last_observed": "PRESENT",
+        "value_counts": {
+          "PRESENT": 1
+        },
+        "ordered_transitions": [
+          {
+            "t": 8.166463,
+            "value": "PRESENT"
+          }
+        ],
+        "transition_intervals_s": []
+      },
+      "AD1-B": {
+        "count": 17,
+        "first_t": 22.70468,
+        "last_t": 166.98664,
+        "last_observed": "0.0919936",
+        "numeric": {
+          "first": {
+            "t": 22.70468,
+            "value": 0.0400006
+          },
+          "last": {
+            "t": 166.98664,
+            "value": 0.0919936
+          },
+          "min": 0.0344537,
+          "max": 0.55911,
+          "mean": 0.30849967,
+          "population_sd": 0.19153691,
+          "threshold": null
+        }
+      },
+      "AD1-C": {
+        "count": 2,
+        "first_t": 158.11958,
+        "last_t": 164.17958,
+        "last_observed": "0.356607",
+        "numeric": {
+          "first": {
+            "t": 158.11958,
+            "value": 0.0776184
+          },
+          "last": {
+            "t": 164.17958,
+            "value": 0.356607
+          },
+          "min": 0.0776184,
+          "max": 0.356607,
+          "mean": 0.2171127,
+          "population_sd": 0.1394943,
+          "threshold": null
+        }
+      }
+    }
+  },
+  {
+    "id": "ep5cbd11b277db",
+    "original_id": "adl_error/p27.t5.csv",
+    "activity": 5,
+    "count": 19,
+    "duration": 174.386528,
+    "sensors": {}
+  }
+]

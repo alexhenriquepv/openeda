@@ -1,0 +1,36 @@
+{
+  "source": "https://zenodo.org/records/15712834",
+  "article": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2759863/",
+  "original_files": {
+    "adl_noerror.zip": {
+      "md5": "md5:07c9c499d0cb328432124dfd6605b30f",
+      "sha256": "aee4e9dc7ff216f1b6a98561de7c48ef6bcf417fa81f4434dbf779cfba864cbf"
+    },
+    "adl_error.zip": {
+      "md5": "md5:37b5b5b4667874acd8237332febcb8f0",
+      "sha256": "83854578ded5357444d7e1798b3af05ada0b39ff34c0c72624533987cc64e172"
+    },
+    "Chinook.png": {
+      "md5": "md5:5700f03dd7626947914af5fee26e0684",
+      "sha256": "9046870af8a044651636a3493536bf5d55dae3325778c88e96f2d98a49a8cd6e"
+    },
+    "Chinook_Cabinet.png": {
+      "md5": "md5:ee9b325a7f0cae40472decd8494df904",
+      "sha256": "7c72561b138543a24023986f109ce58795ad1627eba63e327d0a5fe67d0c8a7c"
+    }
+  },
+  "participants": 44,
+  "episodes": 220,
+  "retained_events": 11578,
+  "excluded_instruction_events": 8,
+  "issues": {
+    "timestamp_regression": 0,
+    "exact_duplicate_retained": 2,
+    "undocumented_sensor": 2
+  },
+  "notes": [
+    "Normal/error labels indicate assigned experimental condition, not verified participant errors.",
+    "Participant groups may have cohort differences; split is by participant.",
+    "No reference or file/participant ID is passed to a model. Absolute dates removed to avoid cohort leakage."
+  ]
+}

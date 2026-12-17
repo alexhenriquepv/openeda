@@ -1,0 +1,124 @@
+{
+  "task": "har-actions-direct-v3",
+  "presentation_seed": 42,
+  "baseline_mode": "lopo_development",
+  "post_hoc_note": "Conventional baselines implemented post hoc after final LLM evaluation; trained/defined solely on development (20 episodes) and knowledge.py.",
+  "privacy": "Reference labels/IDs are private evaluation metadata, never model inputs.",
+  "plan": {
+    "episodes": 20,
+    "result_rows": 60,
+    "approaches": [
+      "deterministic",
+      "naive_bayes",
+      "markov"
+    ],
+    "logical_calls_no_failures": 0,
+    "task": "har-actions-direct-v3",
+    "presentation_seed": 42,
+    "real_inference": false
+  },
+  "mock": false,
+  "set": "development",
+  "episode_ids": [
+    "epffb4f8f59b9d",
+    "ep44417df3c8b0",
+    "epef83f25136c0",
+    "ep3345afd55b9b",
+    "ep81d50f0ccbb9",
+    "epc9002689bfd9",
+    "epf495ed582050",
+    "epf74a50aa4856",
+    "ep5cbd11b277db",
+    "epaff9b2e6baf9",
+    "epf6721db42c16",
+    "ep94f086bed529",
+    "ep0c505468a35e",
+    "epaf0d6e34a672",
+    "ep11bcbf235e02",
+    "epf4aa0f3a12a8",
+    "ep5cd266d8ed03",
+    "ep70b791b74446",
+    "ep03360692511c",
+    "ep2d2ca0ab20c3"
+  ],
+  "model": {
+    "provider": "offline_conventional",
+    "model": "no_llm"
+  },
+  "code_fingerprint": "164aeff6d9576d798b39fa75e68bfabc506458659e242b2bb41b2038194194f3",
+  "data_hash": "7d0eead914224689a07efffb0b661ffdbeca4d9be4a1e2364bcc20abf0a23e03",
+  "python": "3.13.6 (main, Aug  6 2025, 13:05:20) [Clang 17.0.0 (clang-1700.0.13.3)]",
+  "platform": "macOS-27.0.1-arm64-arm-64bit-Mach-O",
+  "dependencies": [
+    "aiohappyeyeballs==2.7.1",
+    "aiohttp==3.11.18",
+    "aiosignal==1.4.0",
+    "annotated-types==0.8.0",
+    "attrs==26.1.0",
+    "certifi==2026.11.20",
+    "charset-normalizer==3.5.3",
+    "frozenlist==1.8.0",
+    "greenlet==3.5.6",
+    "idna==3.22",
+    "iniconfig==2.3.1",
+    "multidict==6.9.1",
+    "numpy==2.5.5",
+    "packaging==26.4",
+    "pandas==2.2.3",
+    "pip==25.2",
+    "playwright==1.50.0",
+    "pluggy==1.7.0",
+    "propcache==0.5.4",
+    "pydantic==2.10.6",
+    "pydantic_core==2.27.2",
+    "pyee==12.1.1",
+    "pytest==8.3.5",
+    "python-dateutil==4.0.0",
+    "python-dotenv==1.0.1",
+    "pytz==2026.6",
+    "requests==2.32.5",
+    "scipy==1.16.3",
+    "typing_extensions==4.16.0",
+    "tzdata==2026.6",
+    "urllib3==2.8.1",
+    "yarl==1.25.1"
+  ],
+  "created_utc": "2026-12-17T13:53:28.935243+00:00",
+  "dataset": {
+    "source": "https://zenodo.org/records/15712834",
+    "article": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2759863/",
+    "original_files": {
+      "adl_noerror.zip": {
+        "md5": "md5:07c9c499d0cb328432124dfd6605b30f",
+        "sha256": "aee4e9dc7ff216f1b6a98561de7c48ef6bcf417fa81f4434dbf779cfba864cbf"
+      },
+      "adl_error.zip": {
+        "md5": "md5:37b5b5b4667874acd8237332febcb8f0",
+        "sha256": "83854578ded5357444d7e1798b3af05ada0b39ff34c0c72624533987cc64e172"
+      },
+      "Chinook.png": {
+        "md5": "md5:5700f03dd7626947914af5fee26e0684",
+        "sha256": "9046870af8a044651636a3493536bf5d55dae3325778c88e96f2d98a49a8cd6e"
+      },
+      "Chinook_Cabinet.png": {
+        "md5": "md5:ee9b325a7f0cae40472decd8494df904",
+        "sha256": "7c72561b138543a24023986f109ce58795ad1627eba63e327d0a5fe67d0c8a7c"
+      }
+    },
+    "participants": 44,
+    "episodes": 220,
+    "retained_events": 11578,
+    "excluded_instruction_events": 8,
+    "issues": {
+      "timestamp_regression": 0,
+      "exact_duplicate_retained": 2,
+      "undocumented_sensor": 2
+    },
+    "notes": [
+      "Normal/error labels indicate assigned experimental condition, not verified participant errors.",
+      "Participant groups may have cohort differences; split is by participant.",
+      "No reference or file/participant ID is passed to a model. Absolute dates removed to avoid cohort leakage."
+    ]
+  },
+  "original_run_id": "20261217T135328Z-6f348c8f"
+}

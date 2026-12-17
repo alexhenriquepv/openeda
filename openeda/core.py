@@ -4,14 +4,20 @@ from .models import Event
 from .interfaces import ProcessingTask, ActionTask
 
 class EventBus:
-    def __init__(self):
-        self._queue = asyncio.Queue()
+    def __init__(self, maxsize=0):
+        self._queue = asyncio.Queue(maxsize=maxsize)
 
     async def publish(self, event: Event):
         await self._queue.put(event)
 
     async def subscribe(self) -> Event:
         return await self._queue.get()
+
+    def task_done(self):
+        self._queue.task_done()
+
+    async def join(self):
+        await self._queue.join()
 
 class TaskRegistry:
     def __init__(self):

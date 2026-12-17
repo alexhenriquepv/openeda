@@ -1,0 +1,146 @@
+{
+  "task": "har-actions-direct-v3",
+  "episodes": 200,
+  "OpenEDA-CEP": {
+    "episodes": 200,
+    "total_source_events": 10512,
+    "inference_opportunities_without_cep": {
+      "observation_events": 10512,
+      "including_episode_end": 10712,
+      "cep_query_reduction_vs_observations": 0.9540525114155252,
+      "cep_query_reduction_vs_all_events": 0.9549103808812547
+    },
+    "logical_queries": 483,
+    "mean_queries_per_episode": 2.415,
+    "event_suppression_rate": 0.9540525114155252,
+    "trigger_reasons": {
+      "cabinet_item_cycle": 70,
+      "episode_end": 199,
+      "phone_start_end": 4,
+      "window_15_2modalities": 209
+    },
+    "input_tokens": 1077319,
+    "output_tokens": 25308,
+    "total_tokens": 1102627,
+    "estimated_usd": 0.1178551,
+    "processing_s": 0.6416521620121785,
+    "inference_s": 450.37003048643237,
+    "final_accuracy": 0.63,
+    "final_f1_macro": 0.5886150521635936,
+    "first_query_accuracy": 0.635,
+    "first_query_valid_count": 199,
+    "recognition_breakdown": {
+      "early_stable_correct_count": 81,
+      "early_stable_correct_rate": 0.405,
+      "end_only_correct_count": 45,
+      "end_only_correct_rate": 0.225,
+      "incorrect_at_end_count": 74,
+      "incorrect_at_end_rate": 0.37,
+      "without_early_correct_count": 119,
+      "without_early_correct_rate": 0.595
+    },
+    "timing_early_stable_correct_only": {
+      "count": 81,
+      "mean_time_fraction": 0.29877681707077325,
+      "median_time_fraction": 0.14546762544431407,
+      "mean_event_fraction": 0.43362253075509627,
+      "median_event_fraction": 0.22388059701492538,
+      "mean_anticipation_s": 222.62456369135802,
+      "median_anticipation_s": 156.093537,
+      "mean_anticipation_events": 51.72839506172839
+    },
+    "timing_all_final_correct": {
+      "count": 126,
+      "mean_time_fraction": 0.5492136681169256,
+      "median_time_fraction": 0.5578085938767183,
+      "mean_event_fraction": 0.6359001983425618,
+      "median_event_fraction": 0.7817460317460317,
+      "mean_anticipation_s": 143.11579094444446,
+      "median_anticipation_s": 57.9306905,
+      "mean_anticipation_events": 33.25396825396825
+    },
+    "decision_stability": {
+      "multi_step_episodes": 142,
+      "first_equals_final_rate": 0.8661971830985915,
+      "adjacent_step_agreement_rate": 0.9293286219081273,
+      "episodes_with_action_changes": 19
+    }
+  },
+  "OpenEDA": {
+    "episodes": 200,
+    "total_source_events": 10512,
+    "inference_opportunities_without_cep": {
+      "observation_events": 10512,
+      "including_episode_end": 10712,
+      "cep_query_reduction_vs_observations": 0.9809741248097412,
+      "cep_query_reduction_vs_all_events": 0.9813293502613891
+    },
+    "logical_queries": 200,
+    "mean_queries_per_episode": 1.0,
+    "event_suppression_rate": 0.9809741248097412,
+    "trigger_reasons": {
+      "episode_end": 200
+    },
+    "input_tokens": 439878,
+    "output_tokens": 10812,
+    "total_tokens": 450690,
+    "estimated_usd": 0.048312600000000004,
+    "processing_s": 0.08636468939948827,
+    "inference_s": 166.0825219550752,
+    "final_accuracy": 0.635,
+    "final_f1_macro": 0.5898271733757147,
+    "first_query_accuracy": 0.635,
+    "first_query_valid_count": 200,
+    "recognition_breakdown": {
+      "early_stable_correct_count": 0,
+      "early_stable_correct_rate": 0.0,
+      "end_only_correct_count": 127,
+      "end_only_correct_rate": 0.635,
+      "incorrect_at_end_count": 73,
+      "incorrect_at_end_rate": 0.365,
+      "without_early_correct_count": 200,
+      "without_early_correct_rate": 1.0
+    },
+    "timing_early_stable_correct_only": null,
+    "timing_all_final_correct": {
+      "count": 127,
+      "mean_time_fraction": 1.0,
+      "median_time_fraction": 1.0,
+      "mean_event_fraction": 1.0,
+      "median_event_fraction": 1.0,
+      "mean_anticipation_s": 0.0,
+      "median_anticipation_s": 0.0,
+      "mean_anticipation_events": 0
+    },
+    "decision_stability": {
+      "multi_step_episodes": 0,
+      "first_equals_final_rate": null,
+      "adjacent_step_agreement_rate": null,
+      "episodes_with_action_changes": 0
+    }
+  },
+  "overhead_CEP_vs_OpenEDA": {
+    "logical_queries_pct": 1.415,
+    "input_tokens_pct": 1.449131350056152,
+    "output_tokens_pct": 1.3407325194228634,
+    "total_tokens_pct": 1.4465308748807384,
+    "estimated_usd_pct": 1.4394278097225155,
+    "inference_s_pct": 1.7117244197932882
+  },
+  "paired_bootstrap_CEP_minus_OpenEDA": {
+    "participants": 40,
+    "bootstrap_samples": 10000,
+    "delta_accuracy": -0.0050000000000000044,
+    "delta_accuracy_ci95": [
+      -0.015000000000000013,
+      0.0
+    ],
+    "delta_accuracy_p": 0.7436,
+    "delta_f1_macro": -0.0021281517464722954,
+    "delta_f1_macro_ci95": [
+      -0.006629413258826489,
+      0.0
+    ],
+    "delta_f1_macro_p": 0.7436
+  }
+}

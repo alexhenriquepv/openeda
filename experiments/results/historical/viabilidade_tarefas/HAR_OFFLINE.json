@@ -1,0 +1,1170 @@
+{
+  "scope": "development only; final 200 episodes untouched by classification evaluation",
+  "participants": [
+    "p04",
+    "p17",
+    "p27",
+    "p43"
+  ],
+  "episodes": 20,
+  "validation": "Leave one participant out: 15 train, 5 held out per fold",
+  "feature_vocabulary_source": "Public sensor catalog; no label-based selection",
+  "tuning": "None. No feature selection, hyperparameter search or repeated selection of a best model. Training-fold-only standardization.",
+  "reference": "Scripted activity identity, not normal/error condition",
+  "numpy_version": "2.5.5",
+  "results": [
+    {
+      "features": "sensor_counts",
+      "dimension": 40,
+      "classifier": "nearest_centroid",
+      "accuracy": 0.9,
+      "macro_f1": 0.9028571428571428,
+      "confusion_matrix_true_rows_pred_columns": [
+        [
+          4,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          4,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          4,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0,
+          3,
+          0
+        ],
+        [
+          0,
+          1,
+          0,
+          0,
+          3
+        ]
+      ],
+      "folds": [
+        {
+          "participant": "p04",
+          "train_n": 15,
+          "test_n": 5,
+          "accuracy": 1.0
+        },
+        {
+          "participant": "p17",
+          "train_n": 15,
+          "test_n": 5,
+          "accuracy": 1.0
+        },
+        {
+          "participant": "p27",
+          "train_n": 15,
+          "test_n": 5,
+          "accuracy": 0.6
+        },
+        {
+          "participant": "p43",
+          "train_n": 15,
+          "test_n": 5,
+          "accuracy": 1.0
+        }
+      ],
+      "predictions": [
+        {
+          "id": "ep03360692511c",
+          "participant": "p43",
+          "reference": 2,
+          "prediction": 2
+        },
+        {
+          "id": "ep0c505468a35e",
+          "participant": "p04",
+          "reference": 1,
+          "prediction": 1
+        },
+        {
+          "id": "ep11bcbf235e02",
+          "participant": "p27",
+          "reference": 3,
+          "prediction": 3
+        },
+        {
+          "id": "ep2d2ca0ab20c3",
+          "participant": "p27",
+          "reference": 4,
+          "prediction": 2
+        },
+        {
+          "id": "ep3345afd55b9b",
+          "participant": "p43",
+          "reference": 5,
+          "prediction": 5
+        },
+        {
+          "id": "ep44417df3c8b0",
+          "participant": "p27",
+          "reference": 2,
+          "prediction": 2
+        },
+        {
+          "id": "ep5cbd11b277db",
+          "participant": "p27",
+          "reference": 5,
+          "prediction": 2
+        },
+        {
+          "id": "ep5cd266d8ed03",
+          "participant": "p43",
+          "reference": 4,
+          "prediction": 4
+        },
+        {
+          "id": "ep70b791b74446",
+          "participant": "p04",
+          "reference": 2,
+          "prediction": 2
+        },
+        {
+          "id": "ep81d50f0ccbb9",
+          "participant": "p17",
+          "reference": 2,
+          "prediction": 2
+        },
+        {
+          "id": "ep94f086bed529",
+          "participant": "p04",
+          "reference": 3,
+          "prediction": 3
+        },
+        {
+          "id": "epaf0d6e34a672",
+          "participant": "p17",
+          "reference": 5,
+          "prediction": 5
+        },
+        {
+          "id": "epaff9b2e6baf9",
+          "participant": "p43",
+          "reference": 3,
+          "prediction": 3
+        },
+        {
+          "id": "epc9002689bfd9",
+          "participant": "p43",
+          "reference": 1,
+          "prediction": 1
+        },
+        {
+          "id": "epef83f25136c0",
+          "participant": "p17",
+          "reference": 1,
+          "prediction": 1
+        },
+        {
+          "id": "epf495ed582050",
+          "participant": "p17",
+          "reference": 3,
+          "prediction": 3
+        },
+        {
+          "id": "epf4aa0f3a12a8",
+          "participant": "p17",
+          "reference": 4,
+          "prediction": 4
+        },
+        {
+          "id": "epf6721db42c16",
+          "participant": "p04",
+          "reference": 4,
+          "prediction": 4
+        },
+        {
+          "id": "epf74a50aa4856",
+          "participant": "p27",
+          "reference": 1,
+          "prediction": 1
+        },
+        {
+          "id": "epffb4f8f59b9d",
+          "participant": "p04",
+          "reference": 5,
+          "prediction": 5
+        }
+      ]
+    },
+    {
+      "features": "sensor_counts",
+      "dimension": 40,
+      "classifier": "gaussian_naive_bayes",
+      "accuracy": 0.8,
+      "macro_f1": 0.8047619047619048,
+      "confusion_matrix_true_rows_pred_columns": [
+        [
+          4,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          3,
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          3,
+          0,
+          1
+        ],
+        [
+          0,
+          1,
+          0,
+          3,
+          0
+        ],
+        [
+          0,
+          1,
+          0,
+          0,
+          3
+        ]
+      ],
+      "folds": [
+        {
+          "participant": "p04",
+          "train_n": 15,
+          "test_n": 5,
+          "accuracy": 0.8
+        },
+        {
+          "participant": "p17",
+          "train_n": 15,
+          "test_n": 5,
+          "accuracy": 0.8
+        },
+        {
+          "participant": "p27",
+          "train_n": 15,
+          "test_n": 5,
+          "accuracy": 0.6
+        },
+        {
+          "participant": "p43",
+          "train_n": 15,
+          "test_n": 5,
+          "accuracy": 1.0
+        }
+      ],
+      "predictions": [
+        {
+          "id": "ep03360692511c",
+          "participant": "p43",
+          "reference": 2,
+          "prediction": 2
+        },
+        {
+          "id": "ep0c505468a35e",
+          "participant": "p04",
+          "reference": 1,
+          "prediction": 1
+        },
+        {
+          "id": "ep11bcbf235e02",
+          "participant": "p27",
+          "reference": 3,
+          "prediction": 3
+        },
+        {
+          "id": "ep2d2ca0ab20c3",
+          "participant": "p27",
+          "reference": 4,
+          "prediction": 2
+        },
+        {
+          "id": "ep3345afd55b9b",
+          "participant": "p43",
+          "reference": 5,
+          "prediction": 5
+        },
+        {
+          "id": "ep44417df3c8b0",
+          "participant": "p27",
+          "reference": 2,
+          "prediction": 2
+        },
+        {
+          "id": "ep5cbd11b277db",
+          "participant": "p27",
+          "reference": 5,
+          "prediction": 2
+        },
+        {
+          "id": "ep5cd266d8ed03",
+          "participant": "p43",
+          "reference": 4,
+          "prediction": 4
+        },
+        {
+          "id": "ep70b791b74446",
+          "participant": "p04",
+          "reference": 2,
+          "prediction": 2
+        },
+        {
+          "id": "ep81d50f0ccbb9",
+          "participant": "p17",
+          "reference": 2,
+          "prediction": 4
+        },
+        {
+          "id": "ep94f086bed529",
+          "participant": "p04",
+          "reference": 3,
+          "prediction": 5
+        },
+        {
+          "id": "epaf0d6e34a672",
+          "participant": "p17",
+          "reference": 5,
+          "prediction": 5
+        },
+        {
+          "id": "epaff9b2e6baf9",
+          "participant": "p43",
+          "reference": 3,
+          "prediction": 3
+        },
+        {
+          "id": "epc9002689bfd9",
+          "participant": "p43",
+          "reference": 1,
+          "prediction": 1
+        },
+        {
+          "id": "epef83f25136c0",
+          "participant": "p17",
+          "reference": 1,
+          "prediction": 1
+        },
+        {
+          "id": "epf495ed582050",
+          "participant": "p17",
+          "reference": 3,
+          "prediction": 3
+        },
+        {
+          "id": "epf4aa0f3a12a8",
+          "participant": "p17",
+          "reference": 4,
+          "prediction": 4
+        },
+        {
+          "id": "epf6721db42c16",
+          "participant": "p04",
+          "reference": 4,
+          "prediction": 4
+        },
+        {
+          "id": "epf74a50aa4856",
+          "participant": "p27",
+          "reference": 1,
+          "prediction": 1
+        },
+        {
+          "id": "epffb4f8f59b9d",
+          "participant": "p04",
+          "reference": 5,
+          "prediction": 5
+        }
+      ]
+    },
+    {
+      "features": "existing_processing_attributes",
+      "dimension": 1085,
+      "classifier": "nearest_centroid",
+      "accuracy": 0.85,
+      "macro_f1": 0.8433333333333334,
+      "confusion_matrix_true_rows_pred_columns": [
+        [
+          4,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          4,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          4,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0,
+          3,
+          0
+        ],
+        [
+          0,
+          1,
+          0,
+          1,
+          2
+        ]
+      ],
+      "folds": [
+        {
+          "participant": "p04",
+          "train_n": 15,
+          "test_n": 5,
+          "accuracy": 0.8
+        },
+        {
+          "participant": "p17",
+          "train_n": 15,
+          "test_n": 5,
+          "accuracy": 1.0
+        },
+        {
+          "participant": "p27",
+          "train_n": 15,
+          "test_n": 5,
+          "accuracy": 0.6
+        },
+        {
+          "participant": "p43",
+          "train_n": 15,
+          "test_n": 5,
+          "accuracy": 1.0
+        }
+      ],
+      "predictions": [
+        {
+          "id": "ep03360692511c",
+          "participant": "p43",
+          "reference": 2,
+          "prediction": 2
+        },
+        {
+          "id": "ep0c505468a35e",
+          "participant": "p04",
+          "reference": 1,
+          "prediction": 1
+        },
+        {
+          "id": "ep11bcbf235e02",
+          "participant": "p27",
+          "reference": 3,
+          "prediction": 3
+        },
+        {
+          "id": "ep2d2ca0ab20c3",
+          "participant": "p27",
+          "reference": 4,
+          "prediction": 2
+        },
+        {
+          "id": "ep3345afd55b9b",
+          "participant": "p43",
+          "reference": 5,
+          "prediction": 5
+        },
+        {
+          "id": "ep44417df3c8b0",
+          "participant": "p27",
+          "reference": 2,
+          "prediction": 2
+        },
+        {
+          "id": "ep5cbd11b277db",
+          "participant": "p27",
+          "reference": 5,
+          "prediction": 2
+        },
+        {
+          "id": "ep5cd266d8ed03",
+          "participant": "p43",
+          "reference": 4,
+          "prediction": 4
+        },
+        {
+          "id": "ep70b791b74446",
+          "participant": "p04",
+          "reference": 2,
+          "prediction": 2
+        },
+        {
+          "id": "ep81d50f0ccbb9",
+          "participant": "p17",
+          "reference": 2,
+          "prediction": 2
+        },
+        {
+          "id": "ep94f086bed529",
+          "participant": "p04",
+          "reference": 3,
+          "prediction": 3
+        },
+        {
+          "id": "epaf0d6e34a672",
+          "participant": "p17",
+          "reference": 5,
+          "prediction": 5
+        },
+        {
+          "id": "epaff9b2e6baf9",
+          "participant": "p43",
+          "reference": 3,
+          "prediction": 3
+        },
+        {
+          "id": "epc9002689bfd9",
+          "participant": "p43",
+          "reference": 1,
+          "prediction": 1
+        },
+        {
+          "id": "epef83f25136c0",
+          "participant": "p17",
+          "reference": 1,
+          "prediction": 1
+        },
+        {
+          "id": "epf495ed582050",
+          "participant": "p17",
+          "reference": 3,
+          "prediction": 3
+        },
+        {
+          "id": "epf4aa0f3a12a8",
+          "participant": "p17",
+          "reference": 4,
+          "prediction": 4
+        },
+        {
+          "id": "epf6721db42c16",
+          "participant": "p04",
+          "reference": 4,
+          "prediction": 4
+        },
+        {
+          "id": "epf74a50aa4856",
+          "participant": "p27",
+          "reference": 1,
+          "prediction": 1
+        },
+        {
+          "id": "epffb4f8f59b9d",
+          "participant": "p04",
+          "reference": 5,
+          "prediction": 4
+        }
+      ]
+    },
+    {
+      "features": "existing_processing_attributes",
+      "dimension": 1085,
+      "classifier": "gaussian_naive_bayes",
+      "accuracy": 0.8,
+      "macro_f1": 0.7957142857142857,
+      "confusion_matrix_true_rows_pred_columns": [
+        [
+          4,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          2,
+          0,
+          1,
+          1
+        ],
+        [
+          0,
+          0,
+          3,
+          0,
+          1
+        ],
+        [
+          0,
+          1,
+          0,
+          3,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          4
+        ]
+      ],
+      "folds": [
+        {
+          "participant": "p04",
+          "train_n": 15,
+          "test_n": 5,
+          "accuracy": 1.0
+        },
+        {
+          "participant": "p17",
+          "train_n": 15,
+          "test_n": 5,
+          "accuracy": 0.8
+        },
+        {
+          "participant": "p27",
+          "train_n": 15,
+          "test_n": 5,
+          "accuracy": 0.6
+        },
+        {
+          "participant": "p43",
+          "train_n": 15,
+          "test_n": 5,
+          "accuracy": 0.8
+        }
+      ],
+      "predictions": [
+        {
+          "id": "ep03360692511c",
+          "participant": "p43",
+          "reference": 2,
+          "prediction": 5
+        },
+        {
+          "id": "ep0c505468a35e",
+          "participant": "p04",
+          "reference": 1,
+          "prediction": 1
+        },
+        {
+          "id": "ep11bcbf235e02",
+          "participant": "p27",
+          "reference": 3,
+          "prediction": 5
+        },
+        {
+          "id": "ep2d2ca0ab20c3",
+          "participant": "p27",
+          "reference": 4,
+          "prediction": 2
+        },
+        {
+          "id": "ep3345afd55b9b",
+          "participant": "p43",
+          "reference": 5,
+          "prediction": 5
+        },
+        {
+          "id": "ep44417df3c8b0",
+          "participant": "p27",
+          "reference": 2,
+          "prediction": 2
+        },
+        {
+          "id": "ep5cbd11b277db",
+          "participant": "p27",
+          "reference": 5,
+          "prediction": 5
+        },
+        {
+          "id": "ep5cd266d8ed03",
+          "participant": "p43",
+          "reference": 4,
+          "prediction": 4
+        },
+        {
+          "id": "ep70b791b74446",
+          "participant": "p04",
+          "reference": 2,
+          "prediction": 2
+        },
+        {
+          "id": "ep81d50f0ccbb9",
+          "participant": "p17",
+          "reference": 2,
+          "prediction": 4
+        },
+        {
+          "id": "ep94f086bed529",
+          "participant": "p04",
+          "reference": 3,
+          "prediction": 3
+        },
+        {
+          "id": "epaf0d6e34a672",
+          "participant": "p17",
+          "reference": 5,
+          "prediction": 5
+        },
+        {
+          "id": "epaff9b2e6baf9",
+          "participant": "p43",
+          "reference": 3,
+          "prediction": 3
+        },
+        {
+          "id": "epc9002689bfd9",
+          "participant": "p43",
+          "reference": 1,
+          "prediction": 1
+        },
+        {
+          "id": "epef83f25136c0",
+          "participant": "p17",
+          "reference": 1,
+          "prediction": 1
+        },
+        {
+          "id": "epf495ed582050",
+          "participant": "p17",
+          "reference": 3,
+          "prediction": 3
+        },
+        {
+          "id": "epf4aa0f3a12a8",
+          "participant": "p17",
+          "reference": 4,
+          "prediction": 4
+        },
+        {
+          "id": "epf6721db42c16",
+          "participant": "p04",
+          "reference": 4,
+          "prediction": 4
+        },
+        {
+          "id": "epf74a50aa4856",
+          "participant": "p27",
+          "reference": 1,
+          "prediction": 1
+        },
+        {
+          "id": "epffb4f8f59b9d",
+          "participant": "p04",
+          "reference": 5,
+          "prediction": 5
+        }
+      ]
+    },
+    {
+      "features": "duration_only_control",
+      "dimension": 1,
+      "classifier": "nearest_centroid",
+      "accuracy": 0.65,
+      "macro_f1": 0.6044444444444445,
+      "confusion_matrix_true_rows_pred_columns": [
+        [
+          4,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          4,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          3,
+          0,
+          1
+        ],
+        [
+          1,
+          1,
+          1,
+          1,
+          0
+        ],
+        [
+          1,
+          0,
+          1,
+          1,
+          1
+        ]
+      ],
+      "folds": [
+        {
+          "participant": "p04",
+          "train_n": 15,
+          "test_n": 5,
+          "accuracy": 0.6
+        },
+        {
+          "participant": "p17",
+          "train_n": 15,
+          "test_n": 5,
+          "accuracy": 0.6
+        },
+        {
+          "participant": "p27",
+          "train_n": 15,
+          "test_n": 5,
+          "accuracy": 1.0
+        },
+        {
+          "participant": "p43",
+          "train_n": 15,
+          "test_n": 5,
+          "accuracy": 0.4
+        }
+      ],
+      "predictions": [
+        {
+          "id": "ep03360692511c",
+          "participant": "p43",
+          "reference": 2,
+          "prediction": 2
+        },
+        {
+          "id": "ep0c505468a35e",
+          "participant": "p04",
+          "reference": 1,
+          "prediction": 1
+        },
+        {
+          "id": "ep11bcbf235e02",
+          "participant": "p27",
+          "reference": 3,
+          "prediction": 3
+        },
+        {
+          "id": "ep2d2ca0ab20c3",
+          "participant": "p27",
+          "reference": 4,
+          "prediction": 4
+        },
+        {
+          "id": "ep3345afd55b9b",
+          "participant": "p43",
+          "reference": 5,
+          "prediction": 1
+        },
+        {
+          "id": "ep44417df3c8b0",
+          "participant": "p27",
+          "reference": 2,
+          "prediction": 2
+        },
+        {
+          "id": "ep5cbd11b277db",
+          "participant": "p27",
+          "reference": 5,
+          "prediction": 5
+        },
+        {
+          "id": "ep5cd266d8ed03",
+          "participant": "p43",
+          "reference": 4,
+          "prediction": 2
+        },
+        {
+          "id": "ep70b791b74446",
+          "participant": "p04",
+          "reference": 2,
+          "prediction": 2
+        },
+        {
+          "id": "ep81d50f0ccbb9",
+          "participant": "p17",
+          "reference": 2,
+          "prediction": 2
+        },
+        {
+          "id": "ep94f086bed529",
+          "participant": "p04",
+          "reference": 3,
+          "prediction": 3
+        },
+        {
+          "id": "epaf0d6e34a672",
+          "participant": "p17",
+          "reference": 5,
+          "prediction": 4
+        },
+        {
+          "id": "epaff9b2e6baf9",
+          "participant": "p43",
+          "reference": 3,
+          "prediction": 5
+        },
+        {
+          "id": "epc9002689bfd9",
+          "participant": "p43",
+          "reference": 1,
+          "prediction": 1
+        },
+        {
+          "id": "epef83f25136c0",
+          "participant": "p17",
+          "reference": 1,
+          "prediction": 1
+        },
+        {
+          "id": "epf495ed582050",
+          "participant": "p17",
+          "reference": 3,
+          "prediction": 3
+        },
+        {
+          "id": "epf4aa0f3a12a8",
+          "participant": "p17",
+          "reference": 4,
+          "prediction": 3
+        },
+        {
+          "id": "epf6721db42c16",
+          "participant": "p04",
+          "reference": 4,
+          "prediction": 1
+        },
+        {
+          "id": "epf74a50aa4856",
+          "participant": "p27",
+          "reference": 1,
+          "prediction": 1
+        },
+        {
+          "id": "epffb4f8f59b9d",
+          "participant": "p04",
+          "reference": 5,
+          "prediction": 3
+        }
+      ]
+    },
+    {
+      "features": "duration_only_control",
+      "dimension": 1,
+      "classifier": "gaussian_naive_bayes",
+      "accuracy": 0.6,
+      "macro_f1": 0.5422222222222223,
+      "confusion_matrix_true_rows_pred_columns": [
+        [
+          3,
+          0,
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          4,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          3,
+          0,
+          1
+        ],
+        [
+          1,
+          0,
+          2,
+          0,
+          1
+        ],
+        [
+          1,
+          0,
+          1,
+          0,
+          2
+        ]
+      ],
+      "folds": [
+        {
+          "participant": "p04",
+          "train_n": 15,
+          "test_n": 5,
+          "accuracy": 0.6
+        },
+        {
+          "participant": "p17",
+          "train_n": 15,
+          "test_n": 5,
+          "accuracy": 0.6
+        },
+        {
+          "participant": "p27",
+          "train_n": 15,
+          "test_n": 5,
+          "accuracy": 0.6
+        },
+        {
+          "participant": "p43",
+          "train_n": 15,
+          "test_n": 5,
+          "accuracy": 0.6
+        }
+      ],
+      "predictions": [
+        {
+          "id": "ep03360692511c",
+          "participant": "p43",
+          "reference": 2,
+          "prediction": 2
+        },
+        {
+          "id": "ep0c505468a35e",
+          "participant": "p04",
+          "reference": 1,
+          "prediction": 1
+        },
+        {
+          "id": "ep11bcbf235e02",
+          "participant": "p27",
+          "reference": 3,
+          "prediction": 3
+        },
+        {
+          "id": "ep2d2ca0ab20c3",
+          "participant": "p27",
+          "reference": 4,
+          "prediction": 3
+        },
+        {
+          "id": "ep3345afd55b9b",
+          "participant": "p43",
+          "reference": 5,
+          "prediction": 5
+        },
+        {
+          "id": "ep44417df3c8b0",
+          "participant": "p27",
+          "reference": 2,
+          "prediction": 2
+        },
+        {
+          "id": "ep5cbd11b277db",
+          "participant": "p27",
+          "reference": 5,
+          "prediction": 5
+        },
+        {
+          "id": "ep5cd266d8ed03",
+          "participant": "p43",
+          "reference": 4,
+          "prediction": 5
+        },
+        {
+          "id": "ep70b791b74446",
+          "participant": "p04",
+          "reference": 2,
+          "prediction": 2
+        },
+        {
+          "id": "ep81d50f0ccbb9",
+          "participant": "p17",
+          "reference": 2,
+          "prediction": 2
+        },
+        {
+          "id": "ep94f086bed529",
+          "participant": "p04",
+          "reference": 3,
+          "prediction": 3
+        },
+        {
+          "id": "epaf0d6e34a672",
+          "participant": "p17",
+          "reference": 5,
+          "prediction": 1
+        },
+        {
+          "id": "epaff9b2e6baf9",
+          "participant": "p43",
+          "reference": 3,
+          "prediction": 5
+        },
+        {
+          "id": "epc9002689bfd9",
+          "participant": "p43",
+          "reference": 1,
+          "prediction": 1
+        },
+        {
+          "id": "epef83f25136c0",
+          "participant": "p17",
+          "reference": 1,
+          "prediction": 1
+        },
+        {
+          "id": "epf495ed582050",
+          "participant": "p17",
+          "reference": 3,
+          "prediction": 3
+        },
+        {
+          "id": "epf4aa0f3a12a8",
+          "participant": "p17",
+          "reference": 4,
+          "prediction": 3
+        },
+        {
+          "id": "epf6721db42c16",
+          "participant": "p04",
+          "reference": 4,
+          "prediction": 1
+        },
+        {
+          "id": "epf74a50aa4856",
+          "participant": "p27",
+          "reference": 1,
+          "prediction": 5
+        },
+        {
+          "id": "epffb4f8f59b9d",
+          "participant": "p04",
+          "reference": 5,
+          "prediction": 3
+        }
+      ]
+    }
+  ],
+  "majority_baseline_accuracy": 0.2
+}

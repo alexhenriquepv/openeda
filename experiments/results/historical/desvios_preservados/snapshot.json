@@ -1,0 +1,24 @@
+{
+  "description": "Source, tests and README before HAR adaptation; historical results remain in their original directories. Earlier mapping used by the real deviation pilot is retained in results/viabilidade_tarefas/knowledge_anterior.txt.",
+  "files": {
+    ".DS_Store": "06229b535c83cef5e7c9be8382537fb6fa0f95a02d6d1e7b6dfed1d488f1d533",
+    "prepare_dataset.py": "ddc71b49916afd3d09762fd9197394b73e08a6a20276ab4468c789ca65aec97d",
+    "requirements.txt": "a01d9605d66dd94193f47a1f2aea59f24d3aa0a9ff294665b35aa012d2d6a53a",
+    "domain.py": "88ab94f6ddcb5517f405fbd99e1eae0f38d19f420e5cf6bffb5e6e3c00388efd",
+    "evaluate_results.py": "f6f467879e4ff917040fad66022af32c8cfb3099d4a66bb409206b38f117f9b4",
+    "protocol.py": "ea7d5bd8cbff1821f7ac168bbe041870f23df3a6c17eb3a1ffa168614126a9ed",
+    "llm.py": "0217208651c6fd1ffb0f6dfc234111527470d35a9fecc088ab15bac569739d58",
+    "README.md": "fa0e3da8c54daeefceb7f762719545b2491446cee73119049b67d27a9f9b5e79",
+    "validate.py": "6c482f1ca54cf012c235c18519a37f44b94b69bb8b879d78aea7ec94612bfdb4",
+    "settings.py": "5adefcc22b554650585b6508b23c6a3ca3c58c7fe48f913a2bec77ac1e199e05",
+    "requirements.lock.txt": "5fa0faf18ae5438350472bb85c08e2abd5571a04d00bf847e8e1de8031895bf3",
+    "run_experiments.py": "4611f754b33df29942b3a9e74790649e78253a9c456a310873e4d8f38d30006a",
+    "knowledge.py": "afef7f3d867d0b578fa5d71b8d7f9feb1193c6e3ae0b07f0e1db73bff92b1038",
+    "approaches/openeda.py": "c74f85799d193346448fdb5fe4b3bae61e9105f3a95ce8af3897a3cb20fe8385",
+    "approaches/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "approaches/naive.py": "01dbc298c079a7c07aa9a430a582e9813ec865a8cd54398300abaecad2d4877c",
+    "approaches/contextagent.py": "5c14993247dc7e53bcc2671b87df58ac4c37e2a03e6d01f6d8aab9b2a11aa3b6",
+    "approaches/opencha.py": "f698d8ef1987b8b596417282cd6f5922e5ed6a0771e887ffd8b018e5a8a61374",
+    "tests/test_experiment.py": "9f51615c54e84df40245a186c0b59fc70cc005c1ec8a235fee14b544aef5db32"
+  }
+}

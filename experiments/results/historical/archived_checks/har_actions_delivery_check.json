@@ -1,0 +1,17 @@
+{
+  "task": "har-actions-v2",
+  "tests": 80,
+  "failures": 0,
+  "mock_rows": 80,
+  "mock_queries": 120,
+  "real_inferences": 0,
+  "five_actions_tested_in_all_four_approaches": true,
+  "local_write_failure_and_invalid_arguments_tested": true,
+  "native_openeda_action_layer_tested": true,
+  "native_opencha_dispatch_tested": true,
+  "no_action_causes_no_registration": true,
+  "historical_har_v1_metrics_recomputed_identically": true,
+  "conventional_controls_unchanged": true,
+  "fingerprint": "18153c39cdf7baaf4419361abc260b11f1c0c747db0c2497f0c27ea36761a4b2",
+  "mock_run": "/Users/alex.paiva/Documents/artigo/avaliacao_adl_with_errors/results/20261217T024639Z-f5aa23cd"
+}

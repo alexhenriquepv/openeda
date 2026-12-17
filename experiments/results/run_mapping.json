@@ -1,0 +1,140 @@
+{
+  "runs": {
+    "20261217T032231Z-8c70b3d0": {
+      "new_path": "results/architecture_comparison/gemini/development",
+      "category": "official_active",
+      "description": "Piloto (development) das 4 arquiteturas no Gemini 2.5 Flash-Lite"
+    },
+    "20261217T033114Z-0e13cd70": {
+      "new_path": "results/architecture_comparison/gemini/final",
+      "category": "official_active",
+      "description": "Avaliacao final (200 eps) das 4 arquiteturas no Gemini 2.5 Flash-Lite; tambem referencia da ablacao e CEP"
+    },
+    "20261217T135328Z-6f348c8f": {
+      "new_path": "results/conventional_baselines/development",
+      "category": "official_active",
+      "description": "Baselines convencionais (Deterministico, Naive Bayes, Markov) em LOPO sobre development"
+    },
+    "20261217T135329Z-cbbc78d4": {
+      "new_path": "results/conventional_baselines/final",
+      "category": "official_active",
+      "description": "Baselines convencionais treinados em development e avaliados em final (200 eps)"
+    },
+    "20261217T142100Z-d334d3cc": {
+      "new_path": "results/specialized_processing_ablation/gemini/development",
+      "category": "official_active",
+      "description": "Ablacao OpenEDA-NoSP em development (20 eps) no Gemini 2.5 Flash-Lite"
+    },
+    "20261217T142702Z-83758411": {
+      "new_path": "results/specialized_processing_ablation/gemini/final",
+      "category": "official_active",
+      "description": "Ablacao OpenEDA-NoSP em final (200 eps) no Gemini 2.5 Flash-Lite"
+    },
+    "20261217T153039Z-dcefd257": {
+      "new_path": "results/cep_evaluation/gemini/development",
+      "category": "official_active",
+      "description": "Avaliacao real pareada OpenEDA-NoCEP vs OpenEDA-CEP em development (20 eps)"
+    },
+    "20261217T155858Z-f59509d6": {
+      "new_path": "results/cep_evaluation/gemini/final_cep",
+      "category": "official_active",
+      "description": "Avaliacao real OpenEDA-CEP em final (200 eps, 0 falhas de episodio)"
+    },
+    "20261217T025053Z-9c9fe9fb": {
+      "new_path": "results/historical/har_v2_proactive_score_pilot_gemini",
+      "category": "historical_superseded",
+      "description": "Piloto har-actions-v2 (Naive vs OpenEDA com Proactive Score=1 em 20/20)"
+    },
+    "20261217T031209Z-9a3b5bb9": {
+      "new_path": "results/historical/diagnostic_har_v3_before_timeline_fix_gemini",
+      "category": "historical_exploratory",
+      "description": "Diagnostico 5 eps har-actions-direct-v3 antes da correcao de linha temporal da ADLState"
+    },
+    "20261217T032001Z-5ffaf78a": {
+      "new_path": "results/historical/diagnostic_har_v3_after_timeline_fix_gemini",
+      "category": "historical_exploratory",
+      "description": "Diagnostico 5 eps har-actions-direct-v3 apos correcao da ADLState"
+    },
+    "20261217T145159Z-320fe81b": {
+      "new_path": "results/historical/cep_periodic_pilot_gemini",
+      "category": "historical_exploratory",
+      "description": "Piloto real OpenEDA-Periodic vs OpenEDA-CEP em development (preservado para rastreabilidade)"
+    },
+    "20261217T150343Z-4a1277a7": {
+      "new_path": "results/historical/cep_final_superseded_run",
+      "category": "historical_superseded",
+      "description": "Execucao final anterior do OpenEDA-CEP com 1 interrupcao em p16.t3, substituida por final_cep"
+    }
+  },
+  "files_and_folders": {
+    "cep_offline_development.json": "results/cep_evaluation/gemini/offline_simulation/cep_offline_development.json",
+    "cep_offline_final.json": "results/cep_evaluation/gemini/offline_simulation/cep_offline_final.json",
+    "desvios_preservados": "results/historical/desvios_preservados",
+    "har_classification_preservado": "results/historical/har_classification_preservado",
+    "viabilidade_tarefas": "results/historical/viabilidade_tarefas",
+    "delivery_check.json": "results/historical/archived_checks/delivery_check.json",
+    "har_delivery_check.json": "results/historical/archived_checks/har_delivery_check.json",
+    "har_actions_delivery_check.json": "results/historical/archived_checks/har_actions_delivery_check.json",
+    "prompt_examples.json": "results/historical/archived_checks/prompt_examples.json",
+    "prompt_examples_har.json": "results/historical/archived_checks/prompt_examples_har.json",
+    "prompt_examples_har_actions.json": "results/historical/archived_checks/prompt_examples_har_actions.json",
+    "validation.log": "results/historical/archived_checks/validation.log",
+    "validation_har.log": "results/historical/archived_checks/validation_har.log",
+    "validation_actions.log": "results/historical/archived_checks/validation_actions.log",
+    "tests_actions.log": "results/historical/archived_checks/tests_actions.log"
+  },
+  "discarded_with_external_backup": {
+    "20261217T144826Z-91fe5e27": {
+      "backup_location": "/Users/alex.paiva/Documents/OpenEDA_backup_resultados_descartados_20261217/20261217T144826Z-91fe5e27",
+      "reason": "Piloto inicial openeda_periodic/openeda_cep substituido por 20261217T145159Z-320fe81b apos correcao."
+    },
+    "20261217T152706Z-98180b70": {
+      "backup_location": "/Users/alex.paiva/Documents/OpenEDA_backup_resultados_descartados_20261217/20261217T152706Z-98180b70",
+      "reason": "Execucao real interrompida por KeyboardInterrupt no episodio 1 (completed=0, 73 consultas), substituida por 20261217T153039Z-dcefd257."
+    },
+    "20261217T030950Z-0f4895e6": {
+      "backup_location": "/Users/alex.paiva/Documents/OpenEDA_backup_resultados_descartados_20261217/20261217T030950Z-0f4895e6",
+      "reason": "Execucao mock automatica de validate.py (sem valor experimental)."
+    },
+    "20261217T031842Z-f7716ccc": {
+      "backup_location": "/Users/alex.paiva/Documents/OpenEDA_backup_resultados_descartados_20261217/20261217T031842Z-f7716ccc",
+      "reason": "Execucao mock automatica de validate.py (sem valor experimental)."
+    },
+    "20261217T135310Z-10a55bb6": {
+      "backup_location": "/Users/alex.paiva/Documents/OpenEDA_backup_resultados_descartados_20261217/20261217T135310Z-10a55bb6",
+      "reason": "Execucao mock automatica de validate.py (sem valor experimental)."
+    },
+    "20261217T141854Z-f5a7dfc4": {
+      "backup_location": "/Users/alex.paiva/Documents/OpenEDA_backup_resultados_descartados_20261217/20261217T141854Z-f5a7dfc4",
+      "reason": "Execucao mock automatica de validate.py (sem valor experimental)."
+    },
+    "20261217T141908Z-76fff84f": {
+      "backup_location": "/Users/alex.paiva/Documents/OpenEDA_backup_resultados_descartados_20261217/20261217T141908Z-76fff84f",
+      "reason": "Execucao mock automatica de validate.py (sem valor experimental)."
+    },
+    "20261217T144619Z-e2c212b3": {
+      "backup_location": "/Users/alex.paiva/Documents/OpenEDA_backup_resultados_descartados_20261217/20261217T144619Z-e2c212b3",
+      "reason": "Execucao mock automatica de validate.py (sem valor experimental)."
+    },
+    "20261217T145123Z-fd9372db": {
+      "backup_location": "/Users/alex.paiva/Documents/OpenEDA_backup_resultados_descartados_20261217/20261217T145123Z-fd9372db",
+      "reason": "Execucao mock automatica de validate.py (sem valor experimental)."
+    },
+    "20261217T150229Z-7b56e496": {
+      "backup_location": "/Users/alex.paiva/Documents/OpenEDA_backup_resultados_descartados_20261217/20261217T150229Z-7b56e496",
+      "reason": "Execucao mock automatica de validate.py (sem valor experimental)."
+    },
+    "20261217T152545Z-70f7fd98": {
+      "backup_location": "/Users/alex.paiva/Documents/OpenEDA_backup_resultados_descartados_20261217/20261217T152545Z-70f7fd98",
+      "reason": "Execucao mock automatica de validate.py (sem valor experimental)."
+    },
+    "20261217T152913Z-b74f3923": {
+      "backup_location": "/Users/alex.paiva/Documents/OpenEDA_backup_resultados_descartados_20261217/20261217T152913Z-b74f3923",
+      "reason": "Execucao mock automatica de validate.py (sem valor experimental)."
+    },
+    "pytest.xml": {
+      "backup_location": "/Users/alex.paiva/Documents/OpenEDA_backup_resultados_descartados_20261217/pytest.xml",
+      "reason": "Artefato transitorio de relatorio pytest (regeneravel)."
+    }
+  }
+}

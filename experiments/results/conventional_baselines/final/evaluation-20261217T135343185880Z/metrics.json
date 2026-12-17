@@ -1,0 +1,3083 @@
+{
+  "task": "har-actions-direct-v3",
+  "mock": false,
+  "reference": "Original scripted activity identity; condition is only a private subgroup. Action-to-class mapping defines the prediction. Selection correctness and HAR accuracy are the same quality decision, not independent metrics.",
+  "denominators": "Accuracy/macros use structurally valid selected decisions and five fixed classes; no-action and invalid/missing decisions are excluded from that conditional denominator. Argument or execution failures do not erase a valid action selection. failures_or_missing counts response failures/missing decisions, not technical action failures. All-expected correctness and coverage retain every selected episode. Undefined per-class ratios are zero when some predictions exist; no predictions yields null accuracy/macros.",
+  "groups": {
+    "deterministic": {
+      "expected": 200,
+      "recorded": 200,
+      "valid_responses": 200,
+      "valid_response_rate": 1.0,
+      "classified": 200,
+      "coverage": 1.0,
+      "indeterminate": 0,
+      "indeterminate_rate": 0.0,
+      "failures_or_missing": 0,
+      "accuracy_classified_only": 0.835,
+      "correct_over_all_expected": 0.835,
+      "precision_macro": 0.8402551951012963,
+      "recall_macro": 0.835,
+      "f1_macro": 0.8345090040752691,
+      "confusion_matrix": {
+        "labels": [
+          "making_phone_call",
+          "washing_hands",
+          "preparing_food",
+          "eating_and_medication",
+          "cleaning_utensils"
+        ],
+        "true_rows_predicted_columns": [
+          [
+            40,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            31,
+            3,
+            0,
+            6
+          ],
+          [
+            0,
+            0,
+            40,
+            0,
+            0
+          ],
+          [
+            0,
+            7,
+            0,
+            30,
+            3
+          ],
+          [
+            0,
+            10,
+            0,
+            4,
+            26
+          ]
+        ]
+      },
+      "per_class": {
+        "making_phone_call": {
+          "expected_support": 40,
+          "classified_support": 40,
+          "correct": 40,
+          "precision": 1.0,
+          "recall_classified_only": 1.0,
+          "f1": 1.0,
+          "correct_over_all_class_episodes": 1.0
+        },
+        "washing_hands": {
+          "expected_support": 40,
+          "classified_support": 40,
+          "correct": 31,
+          "precision": 0.6458333333333334,
+          "recall_classified_only": 0.775,
+          "f1": 0.7045454545454546,
+          "correct_over_all_class_episodes": 0.775
+        },
+        "preparing_food": {
+          "expected_support": 40,
+          "classified_support": 40,
+          "correct": 40,
+          "precision": 0.9302325581395349,
+          "recall_classified_only": 1.0,
+          "f1": 0.963855421686747,
+          "correct_over_all_class_episodes": 1.0
+        },
+        "eating_and_medication": {
+          "expected_support": 40,
+          "classified_support": 40,
+          "correct": 30,
+          "precision": 0.8823529411764706,
+          "recall_classified_only": 0.75,
+          "f1": 0.8108108108108109,
+          "correct_over_all_class_episodes": 0.75
+        },
+        "cleaning_utensils": {
+          "expected_support": 40,
+          "classified_support": 40,
+          "correct": 26,
+          "precision": 0.7428571428571429,
+          "recall_classified_only": 0.65,
+          "f1": 0.6933333333333334,
+          "correct_over_all_class_episodes": 0.65
+        }
+      },
+      "logical_queries": 0,
+      "attempts": 0,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "processing_s": 0.008943575783632696,
+      "inference_s": 0,
+      "wall_s_sum": 0.008943575783632696,
+      "missing_usage_responses": 0,
+      "action_execution": {
+        "selected_requests": 200,
+        "no_action": 0,
+        "arguments_valid": 200,
+        "arguments_invalid": 0,
+        "argument_valid_rate": 1.0,
+        "technical_attempts": 200,
+        "technical_successes": 200,
+        "technical_success_rate": 1.0,
+        "invalid_argument_blocks": 0,
+        "execution_failed_or_unknown": 0,
+        "selected_without_successful_execution": 0
+      }
+    },
+    "deterministic/activity-1": {
+      "expected": 40,
+      "recorded": 40,
+      "valid_responses": 40,
+      "valid_response_rate": 1.0,
+      "classified": 40,
+      "coverage": 1.0,
+      "indeterminate": 0,
+      "indeterminate_rate": 0.0,
+      "failures_or_missing": 0,
+      "accuracy_classified_only": 1.0,
+      "correct_over_all_expected": 1.0,
+      "confusion_matrix": {
+        "labels": [
+          "making_phone_call",
+          "washing_hands",
+          "preparing_food",
+          "eating_and_medication",
+          "cleaning_utensils"
+        ],
+        "true_rows_predicted_columns": [
+          [
+            40,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        ]
+      },
+      "per_class": {
+        "making_phone_call": {
+          "expected_support": 40,
+          "classified_support": 40,
+          "correct": 40,
+          "precision": 1.0,
+          "recall_classified_only": 1.0,
+          "f1": 1.0,
+          "correct_over_all_class_episodes": 1.0
+        },
+        "washing_hands": {
+          "expected_support": 0,
+          "classified_support": 0,
+          "correct": 0,
+          "precision": 0.0,
+          "recall_classified_only": 0.0,
+          "f1": 0.0,
+          "correct_over_all_class_episodes": null
+        },
+        "preparing_food": {
+          "expected_support": 0,
+          "classified_support": 0,
+          "correct": 0,
+          "precision": 0.0,
+          "recall_classified_only": 0.0,
+          "f1": 0.0,
+          "correct_over_all_class_episodes": null
+        },
+        "eating_and_medication": {
+          "expected_support": 0,
+          "classified_support": 0,
+          "correct": 0,
+          "precision": 0.0,
+          "recall_classified_only": 0.0,
+          "f1": 0.0,
+          "correct_over_all_class_episodes": null
+        },
+        "cleaning_utensils": {
+          "expected_support": 0,
+          "classified_support": 0,
+          "correct": 0,
+          "precision": 0.0,
+          "recall_classified_only": 0.0,
+          "f1": 0.0,
+          "correct_over_all_class_episodes": null
+        }
+      },
+      "logical_queries": 0,
+      "attempts": 0,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "processing_s": 0.0016397059662267566,
+      "inference_s": 0,
+      "wall_s_sum": 0.0016397059662267566,
+      "missing_usage_responses": 0,
+      "action_execution": {
+        "selected_requests": 40,
+        "no_action": 0,
+        "arguments_valid": 40,
+        "arguments_invalid": 0,
+        "argument_valid_rate": 1.0,
+        "technical_attempts": 40,
+        "technical_successes": 40,
+        "technical_success_rate": 1.0,
+        "invalid_argument_blocks": 0,
+        "execution_failed_or_unknown": 0,
+        "selected_without_successful_execution": 0
+      }
+    },
+    "deterministic/activity-2": {
+      "expected": 40,
+      "recorded": 40,
+      "valid_responses": 40,
+      "valid_response_rate": 1.0,
+      "classified": 40,
+      "coverage": 1.0,
+      "indeterminate": 0,
+      "indeterminate_rate": 0.0,
+      "failures_or_missing": 0,
+      "accuracy_classified_only": 0.775,
+      "correct_over_all_expected": 0.775,
+      "confusion_matrix": {
+        "labels": [
+          "making_phone_call",
+          "washing_hands",
+          "preparing_food",
+          "eating_and_medication",
+          "cleaning_utensils"
+        ],
+        "true_rows_predicted_columns": [
+          [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            31,
+            3,
+            0,
+            6
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        ]
+      },
+      "per_class": {
+        "making_phone_call": {
+          "expected_support": 0,
+          "classified_support": 0,
+          "correct": 0,
+          "precision": 0.0,
+          "recall_classified_only": 0.0,
+          "f1": 0.0,
+          "correct_over_all_class_episodes": null
+        },
+        "washing_hands": {
+          "expected_support": 40,
+          "classified_support": 40,
+          "correct": 31,
+          "precision": 1.0,
+          "recall_classified_only": 0.775,
+          "f1": 0.8732394366197183,
+          "correct_over_all_class_episodes": 0.775
+        },
+        "preparing_food": {
+          "expected_support": 0,
+          "classified_support": 0,
+          "correct": 0,
+          "precision": 0.0,
+          "recall_classified_only": 0.0,
+          "f1": 0.0,
+          "correct_over_all_class_episodes": null
+        },
+        "eating_and_medication": {
+          "expected_support": 0,
+          "classified_support": 0,
+          "correct": 0,
+          "precision": 0.0,
+          "recall_classified_only": 0.0,
+          "f1": 0.0,
+          "correct_over_all_class_episodes": null
+        },
+        "cleaning_utensils": {
+          "expected_support": 0,
+          "classified_support": 0,
+          "correct": 0,
+          "precision": 0.0,
+          "recall_classified_only": 0.0,
+          "f1": 0.0,
+          "correct_over_all_class_episodes": null
+        }
+      },
+      "logical_queries": 0,
+      "attempts": 0,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "processing_s": 0.0009797090897336602,
+      "inference_s": 0,
+      "wall_s_sum": 0.0009797090897336602,
+      "missing_usage_responses": 0,
+      "action_execution": {
+        "selected_requests": 40,
+        "no_action": 0,
+        "arguments_valid": 40,
+        "arguments_invalid": 0,
+        "argument_valid_rate": 1.0,
+        "technical_attempts": 40,
+        "technical_successes": 40,
+        "technical_success_rate": 1.0,
+        "invalid_argument_blocks": 0,
+        "execution_failed_or_unknown": 0,
+        "selected_without_successful_execution": 0
+      }
+    },
+    "deterministic/activity-3": {
+      "expected": 40,
+      "recorded": 40,
+      "valid_responses": 40,
+      "valid_response_rate": 1.0,
+      "classified": 40,
+      "coverage": 1.0,
+      "indeterminate": 0,
+      "indeterminate_rate": 0.0,
+      "failures_or_missing": 0,
+      "accuracy_classified_only": 1.0,
+      "correct_over_all_expected": 1.0,
+      "confusion_matrix": {
+        "labels": [
+          "making_phone_call",
+          "washing_hands",
+          "preparing_food",
+          "eating_and_medication",
+          "cleaning_utensils"
+        ],
+        "true_rows_predicted_columns": [
+          [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            40,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        ]
+      },
+      "per_class": {
+        "making_phone_call": {
+          "expected_support": 0,
+          "classified_support": 0,
+          "correct": 0,
+          "precision": 0.0,
+          "recall_classified_only": 0.0,
+          "f1": 0.0,
+          "correct_over_all_class_episodes": null
+        },
+        "washing_hands": {
+          "expected_support": 0,
+          "classified_support": 0,
+          "correct": 0,
+          "precision": 0.0,
+          "recall_classified_only": 0.0,
+          "f1": 0.0,
+          "correct_over_all_class_episodes": null
+        },
+        "preparing_food": {
+          "expected_support": 40,
+          "classified_support": 40,
+          "correct": 40,
+          "precision": 1.0,
+          "recall_classified_only": 1.0,
+          "f1": 1.0,
+          "correct_over_all_class_episodes": 1.0
+        },
+        "eating_and_medication": {
+          "expected_support": 0,
+          "classified_support": 0,
+          "correct": 0,
+          "precision": 0.0,
+          "recall_classified_only": 0.0,
+          "f1": 0.0,
+          "correct_over_all_class_episodes": null
+        },
+        "cleaning_utensils": {
+          "expected_support": 0,
+          "classified_support": 0,
+          "correct": 0,
+          "precision": 0.0,
+          "recall_classified_only": 0.0,
+          "f1": 0.0,
+          "correct_over_all_class_episodes": null
+        }
+      },
+      "logical_queries": 0,
+      "attempts": 0,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "processing_s": 0.003199832222890109,
+      "inference_s": 0,
+      "wall_s_sum": 0.003199832222890109,
+      "missing_usage_responses": 0,
+      "action_execution": {
+        "selected_requests": 40,
+        "no_action": 0,
+        "arguments_valid": 40,
+        "arguments_invalid": 0,
+        "argument_valid_rate": 1.0,
+        "technical_attempts": 40,
+        "technical_successes": 40,
+        "technical_success_rate": 1.0,
+        "invalid_argument_blocks": 0,
+        "execution_failed_or_unknown": 0,
+        "selected_without_successful_execution": 0
+      }
+    },
+    "deterministic/activity-4": {
+      "expected": 40,
+      "recorded": 40,
+      "valid_responses": 40,
+      "valid_response_rate": 1.0,
+      "classified": 40,
+      "coverage": 1.0,
+      "indeterminate": 0,
+      "indeterminate_rate": 0.0,
+      "failures_or_missing": 0,
+      "accuracy_classified_only": 0.75,
+      "correct_over_all_expected": 0.75,
+      "confusion_matrix": {
+        "labels": [
+          "making_phone_call",
+          "washing_hands",
+          "preparing_food",
+          "eating_and_medication",
+          "cleaning_utensils"
+        ],
+        "true_rows_predicted_columns": [
+          [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            7,
+            0,
+            30,
+            3
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        ]
+      },
+      "per_class": {
+        "making_phone_call": {
+          "expected_support": 0,
+          "classified_support": 0,
+          "correct": 0,
+          "precision": 0.0,
+          "recall_classified_only": 0.0,
+          "f1": 0.0,
+          "correct_over_all_class_episodes": null
+        },
+        "washing_hands": {
+          "expected_support": 0,
+          "classified_support": 0,
+          "correct": 0,
+          "precision": 0.0,
+          "recall_classified_only": 0.0,
+          "f1": 0.0,
+          "correct_over_all_class_episodes": null
+        },
+        "preparing_food": {
+          "expected_support": 0,
+          "classified_support": 0,
+          "correct": 0,
+          "precision": 0.0,
+          "recall_classified_only": 0.0,
+          "f1": 0.0,
+          "correct_over_all_class_episodes": null
+        },
+        "eating_and_medication": {
+          "expected_support": 40,
+          "classified_support": 40,
+          "correct": 30,
+          "precision": 1.0,
+          "recall_classified_only": 0.75,
+          "f1": 0.8571428571428571,
+          "correct_over_all_class_episodes": 0.75
+        },
+        "cleaning_utensils": {
+          "expected_support": 0,
+          "classified_support": 0,
+          "correct": 0,
+          "precision": 0.0,
+          "recall_classified_only": 0.0,
+          "f1": 0.0,
+          "correct_over_all_class_episodes": null
+        }
+      },
+      "logical_queries": 0,
+      "attempts": 0,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "processing_s": 0.001381956273689866,
+      "inference_s": 0,
+      "wall_s_sum": 0.001381956273689866,
+      "missing_usage_responses": 0,
+      "action_execution": {
+        "selected_requests": 40,
+        "no_action": 0,
+        "arguments_valid": 40,
+        "arguments_invalid": 0,
+        "argument_valid_rate": 1.0,
+        "technical_attempts": 40,
+        "technical_successes": 40,
+        "technical_success_rate": 1.0,
+        "invalid_argument_blocks": 0,
+        "execution_failed_or_unknown": 0,
+        "selected_without_successful_execution": 0
+      }
+    },
+    "deterministic/activity-5": {
+      "expected": 40,
+      "recorded": 40,
+      "valid_responses": 40,
+      "valid_response_rate": 1.0,
+      "classified": 40,
+      "coverage": 1.0,
+      "indeterminate": 0,
+      "indeterminate_rate": 0.0,
+      "failures_or_missing": 0,
+      "accuracy_classified_only": 0.65,
+      "correct_over_all_expected": 0.65,
+      "confusion_matrix": {
+        "labels": [
+          "making_phone_call",
+          "washing_hands",
+          "preparing_food",
+          "eating_and_medication",
+          "cleaning_utensils"
+        ],
+        "true_rows_predicted_columns": [
+          [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            10,
+            0,
+            4,
+            26
+          ]
+        ]
+      },
+      "per_class": {
+        "making_phone_call": {
+          "expected_support": 0,
+          "classified_support": 0,
+          "correct": 0,
+          "precision": 0.0,
+          "recall_classified_only": 0.0,
+          "f1": 0.0,
+          "correct_over_all_class_episodes": null
+        },
+        "washing_hands": {
+          "expected_support": 0,
+          "classified_support": 0,
+          "correct": 0,
+          "precision": 0.0,
+          "recall_classified_only": 0.0,
+          "f1": 0.0,
+          "correct_over_all_class_episodes": null
+        },
+        "preparing_food": {
+          "expected_support": 0,
+          "classified_support": 0,
+          "correct": 0,
+          "precision": 0.0,
+          "recall_classified_only": 0.0,
+          "f1": 0.0,
+          "correct_over_all_class_episodes": null
+        },
+        "eating_and_medication": {
+          "expected_support": 0,
+          "classified_support": 0,
+          "correct": 0,
+          "precision": 0.0,
+          "recall_classified_only": 0.0,
+          "f1": 0.0,
+          "correct_over_all_class_episodes": null
+        },
+        "cleaning_utensils": {
+          "expected_support": 40,
+          "classified_support": 40,
+          "correct": 26,
+          "precision": 1.0,
+          "recall_classified_only": 0.65,
+          "f1": 0.7878787878787878,
+          "correct_over_all_class_episodes": 0.65
+        }
+      },
+      "logical_queries": 0,
+      "attempts": 0,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "processing_s": 0.001742372231092304,
+      "inference_s": 0,
+      "wall_s_sum": 0.001742372231092304,
+      "missing_usage_responses": 0,
+      "action_execution": {
+        "selected_requests": 40,
+        "no_action": 0,
+        "arguments_valid": 40,
+        "arguments_invalid": 0,
+        "argument_valid_rate": 1.0,
+        "technical_attempts": 40,
+        "technical_successes": 40,
+        "technical_success_rate": 1.0,
+        "invalid_argument_blocks": 0,
+        "execution_failed_or_unknown": 0,
+        "selected_without_successful_execution": 0
+      }
+    },
+    "deterministic/condition-adl_noerror": {
+      "expected": 110,
+      "recorded": 110,
+      "valid_responses": 110,
+      "valid_response_rate": 1.0,
+      "classified": 110,
+      "coverage": 1.0,
+      "indeterminate": 0,
+      "indeterminate_rate": 0.0,
+      "failures_or_missing": 0,
+      "accuracy_classified_only": 0.8909090909090909,
+      "correct_over_all_expected": 0.8909090909090909,
+      "precision_macro": 0.9013333333333333,
+      "recall_macro": 0.890909090909091,
+      "f1_macro": 0.888711653374003,
+      "confusion_matrix": {
+        "labels": [
+          "making_phone_call",
+          "washing_hands",
+          "preparing_food",
+          "eating_and_medication",
+          "cleaning_utensils"
+        ],
+        "true_rows_predicted_columns": [
+          [
+            22,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            15,
+            2,
+            0,
+            5
+          ],
+          [
+            0,
+            0,
+            22,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            21,
+            1
+          ],
+          [
+            0,
+            0,
+            0,
+            4,
+            18
+          ]
+        ]
+      },
+      "per_class": {
+        "making_phone_call": {
+          "expected_support": 22,
+          "classified_support": 22,
+          "correct": 22,
+          "precision": 1.0,
+          "recall_classified_only": 1.0,
+          "f1": 1.0,
+          "correct_over_all_class_episodes": 1.0
+        },
+        "washing_hands": {
+          "expected_support": 22,
+          "classified_support": 22,
+          "correct": 15,
+          "precision": 1.0,
+          "recall_classified_only": 0.6818181818181818,
+          "f1": 0.8108108108108109,
+          "correct_over_all_class_episodes": 0.6818181818181818
+        },
+        "preparing_food": {
+          "expected_support": 22,
+          "classified_support": 22,
+          "correct": 22,
+          "precision": 0.9166666666666666,
+          "recall_classified_only": 1.0,
+          "f1": 0.9565217391304348,
+          "correct_over_all_class_episodes": 1.0
+        },
+        "eating_and_medication": {
+          "expected_support": 22,
+          "classified_support": 22,
+          "correct": 21,
+          "precision": 0.84,
+          "recall_classified_only": 0.9545454545454546,
+          "f1": 0.8936170212765957,
+          "correct_over_all_class_episodes": 0.9545454545454546
+        },
+        "cleaning_utensils": {
+          "expected_support": 22,
+          "classified_support": 22,
+          "correct": 18,
+          "precision": 0.75,
+          "recall_classified_only": 0.8181818181818182,
+          "f1": 0.782608695652174,
+          "correct_over_all_class_episodes": 0.8181818181818182
+        }
+      },
+      "logical_queries": 0,
+      "attempts": 0,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "processing_s": 0.0050315732369199395,
+      "inference_s": 0,
+      "wall_s_sum": 0.0050315732369199395,
+      "missing_usage_responses": 0,
+      "action_execution": {
+        "selected_requests": 110,
+        "no_action": 0,
+        "arguments_valid": 110,
+        "arguments_invalid": 0,
+        "argument_valid_rate": 1.0,
+        "technical_attempts": 110,
+        "technical_successes": 110,
+        "technical_success_rate": 1.0,
+        "invalid_argument_blocks": 0,
+        "execution_failed_or_unknown": 0,
+        "selected_without_successful_execution": 0
+      }
+    },
+    "deterministic/condition-adl_error": {
+      "expected": 90,
+      "recorded": 90,
+      "valid_responses": 90,
+      "valid_response_rate": 1.0,
+      "classified": 90,
+      "coverage": 1.0,
+      "indeterminate": 0,
+      "indeterminate_rate": 0.0,
+      "failures_or_missing": 0,
+      "accuracy_classified_only": 0.7666666666666667,
+      "correct_over_all_expected": 0.7666666666666667,
+      "precision_macro": 0.8318979266347688,
+      "recall_macro": 0.7666666666666666,
+      "f1_macro": 0.7637629515925661,
+      "confusion_matrix": {
+        "labels": [
+          "making_phone_call",
+          "washing_hands",
+          "preparing_food",
+          "eating_and_medication",
+          "cleaning_utensils"
+        ],
+        "true_rows_predicted_columns": [
+          [
+            18,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            16,
+            1,
+            0,
+            1
+          ],
+          [
+            0,
+            0,
+            18,
+            0,
+            0
+          ],
+          [
+            0,
+            7,
+            0,
+            9,
+            2
+          ],
+          [
+            0,
+            10,
+            0,
+            0,
+            8
+          ]
+        ]
+      },
+      "per_class": {
+        "making_phone_call": {
+          "expected_support": 18,
+          "classified_support": 18,
+          "correct": 18,
+          "precision": 1.0,
+          "recall_classified_only": 1.0,
+          "f1": 1.0,
+          "correct_over_all_class_episodes": 1.0
+        },
+        "washing_hands": {
+          "expected_support": 18,
+          "classified_support": 18,
+          "correct": 16,
+          "precision": 0.48484848484848486,
+          "recall_classified_only": 0.8888888888888888,
+          "f1": 0.6274509803921569,
+          "correct_over_all_class_episodes": 0.8888888888888888
+        },
+        "preparing_food": {
+          "expected_support": 18,
+          "classified_support": 18,
+          "correct": 18,
+          "precision": 0.9473684210526315,
+          "recall_classified_only": 1.0,
+          "f1": 0.972972972972973,
+          "correct_over_all_class_episodes": 1.0
+        },
+        "eating_and_medication": {
+          "expected_support": 18,
+          "classified_support": 18,
+          "correct": 9,
+          "precision": 1.0,
+          "recall_classified_only": 0.5,
+          "f1": 0.6666666666666666,
+          "correct_over_all_class_episodes": 0.5
+        },
+        "cleaning_utensils": {
+          "expected_support": 18,
+          "classified_support": 18,
+          "correct": 8,
+          "precision": 0.7272727272727273,
+          "recall_classified_only": 0.4444444444444444,
+          "f1": 0.5517241379310345,
+          "correct_over_all_class_episodes": 0.4444444444444444
+        }
+      },
+      "logical_queries": 0,
+      "attempts": 0,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "processing_s": 0.003912002546712756,
+      "inference_s": 0,
+      "wall_s_sum": 0.003912002546712756,
+      "missing_usage_responses": 0,
+      "action_execution": {
+        "selected_requests": 90,
+        "no_action": 0,
+        "arguments_valid": 90,
+        "arguments_invalid": 0,
+        "argument_valid_rate": 1.0,
+        "technical_attempts": 90,
+        "technical_successes": 90,
+        "technical_success_rate": 1.0,
+        "invalid_argument_blocks": 0,
+        "execution_failed_or_unknown": 0,
+        "selected_without_successful_execution": 0
+      }
+    },
+    "naive_bayes": {
+      "expected": 200,
+      "recorded": 200,
+      "valid_responses": 200,
+      "valid_response_rate": 1.0,
+      "classified": 200,
+      "coverage": 1.0,
+      "indeterminate": 0,
+      "indeterminate_rate": 0.0,
+      "failures_or_missing": 0,
+      "accuracy_classified_only": 0.765,
+      "correct_over_all_expected": 0.765,
+      "precision_macro": 0.8115830115830116,
+      "recall_macro": 0.765,
+      "f1_macro": 0.7600484260699855,
+      "confusion_matrix": {
+        "labels": [
+          "making_phone_call",
+          "washing_hands",
+          "preparing_food",
+          "eating_and_medication",
+          "cleaning_utensils"
+        ],
+        "true_rows_predicted_columns": [
+          [
+            40,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            12,
+            0,
+            0,
+            28
+          ],
+          [
+            0,
+            0,
+            39,
+            0,
+            1
+          ],
+          [
+            0,
+            5,
+            0,
+            26,
+            9
+          ],
+          [
+            0,
+            4,
+            0,
+            0,
+            36
+          ]
+        ]
+      },
+      "per_class": {
+        "making_phone_call": {
+          "expected_support": 40,
+          "classified_support": 40,
+          "correct": 40,
+          "precision": 1.0,
+          "recall_classified_only": 1.0,
+          "f1": 1.0,
+          "correct_over_all_class_episodes": 1.0
+        },
+        "washing_hands": {
+          "expected_support": 40,
+          "classified_support": 40,
+          "correct": 12,
+          "precision": 0.5714285714285714,
+          "recall_classified_only": 0.3,
+          "f1": 0.39344262295081966,
+          "correct_over_all_class_episodes": 0.3
+        },
+        "preparing_food": {
+          "expected_support": 40,
+          "classified_support": 40,
+          "correct": 39,
+          "precision": 1.0,
+          "recall_classified_only": 0.975,
+          "f1": 0.9873417721518988,
+          "correct_over_all_class_episodes": 0.975
+        },
+        "eating_and_medication": {
+          "expected_support": 40,
+          "classified_support": 40,
+          "correct": 26,
+          "precision": 1.0,
+          "recall_classified_only": 0.65,
+          "f1": 0.7878787878787878,
+          "correct_over_all_class_episodes": 0.65
+        },
+        "cleaning_utensils": {
+          "expected_support": 40,
+          "classified_support": 40,
+          "correct": 36,
+          "precision": 0.4864864864864865,
+          "recall_classified_only": 0.9,
+          "f1": 0.631578947368421,
+          "correct_over_all_class_episodes": 0.9
+        }
+      },
+      "logical_queries": 0,
+      "attempts": 0,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "processing_s": 0.01295721170026809,
+      "inference_s": 0,
+      "wall_s_sum": 0.01295721170026809,
+      "missing_usage_responses": 0,
+      "action_execution": {
+        "selected_requests": 200,
+        "no_action": 0,
+        "arguments_valid": 200,
+        "arguments_invalid": 0,
+        "argument_valid_rate": 1.0,
+        "technical_attempts": 200,
+        "technical_successes": 200,
+        "technical_success_rate": 1.0,
+        "invalid_argument_blocks": 0,
+        "execution_failed_or_unknown": 0,
+        "selected_without_successful_execution": 0
+      }
+    },
+    "naive_bayes/activity-1": {
+      "expected": 40,
+      "recorded": 40,
+      "valid_responses": 40,
+      "valid_response_rate": 1.0,
+      "classified": 40,
+      "coverage": 1.0,
+      "indeterminate": 0,
+      "indeterminate_rate": 0.0,
+      "failures_or_missing": 0,
+      "accuracy_classified_only": 1.0,
+      "correct_over_all_expected": 1.0,
+      "confusion_matrix": {
+        "labels": [
+          "making_phone_call",
+          "washing_hands",
+          "preparing_food",
+          "eating_and_medication",
+          "cleaning_utensils"
+        ],
+        "true_rows_predicted_columns": [
+          [
+            40,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        ]
+      },
+      "per_class": {
+        "making_phone_call": {
+          "expected_support": 40,
+          "classified_support": 40,
+          "correct": 40,
+          "precision": 1.0,
+          "recall_classified_only": 1.0,
+          "f1": 1.0,
+          "correct_over_all_class_episodes": 1.0
+        },
+        "washing_hands": {
+          "expected_support": 0,
+          "classified_support": 0,
+          "correct": 0,
+          "precision": 0.0,
+          "recall_classified_only": 0.0,
+          "f1": 0.0,
+          "correct_over_all_class_episodes": null
+        },
+        "preparing_food": {
+          "expected_support": 0,
+          "classified_support": 0,
+          "correct": 0,
+          "precision": 0.0,
+          "recall_classified_only": 0.0,
+          "f1": 0.0,
+          "correct_over_all_class_episodes": null
+        },
+        "eating_and_medication": {
+          "expected_support": 0,
+          "classified_support": 0,
+          "correct": 0,
+          "precision": 0.0,
+          "recall_classified_only": 0.0,
+          "f1": 0.0,
+          "correct_over_all_class_episodes": null
+        },
+        "cleaning_utensils": {
+          "expected_support": 0,
+          "classified_support": 0,
+          "correct": 0,
+          "precision": 0.0,
+          "recall_classified_only": 0.0,
+          "f1": 0.0,
+          "correct_over_all_class_episodes": null
+        }
+      },
+      "logical_queries": 0,
+      "attempts": 0,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "processing_s": 0.0024040830321609974,
+      "inference_s": 0,
+      "wall_s_sum": 0.0024040830321609974,
+      "missing_usage_responses": 0,
+      "action_execution": {
+        "selected_requests": 40,
+        "no_action": 0,
+        "arguments_valid": 40,
+        "arguments_invalid": 0,
+        "argument_valid_rate": 1.0,
+        "technical_attempts": 40,
+        "technical_successes": 40,
+        "technical_success_rate": 1.0,
+        "invalid_argument_blocks": 0,
+        "execution_failed_or_unknown": 0,
+        "selected_without_successful_execution": 0
+      }
+    },
+    "naive_bayes/activity-2": {
+      "expected": 40,
+      "recorded": 40,
+      "valid_responses": 40,
+      "valid_response_rate": 1.0,
+      "classified": 40,
+      "coverage": 1.0,
+      "indeterminate": 0,
+      "indeterminate_rate": 0.0,
+      "failures_or_missing": 0,
+      "accuracy_classified_only": 0.3,
+      "correct_over_all_expected": 0.3,
+      "confusion_matrix": {
+        "labels": [
+          "making_phone_call",
+          "washing_hands",
+          "preparing_food",
+          "eating_and_medication",
+          "cleaning_utensils"
+        ],
+        "true_rows_predicted_columns": [
+          [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            12,
+            0,
+            0,
+            28
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        ]
+      },
+      "per_class": {
+        "making_phone_call": {
+          "expected_support": 0,
+          "classified_support": 0,
+          "correct": 0,
+          "precision": 0.0,
+          "recall_classified_only": 0.0,
+          "f1": 0.0,
+          "correct_over_all_class_episodes": null
+        },
+        "washing_hands": {
+          "expected_support": 40,
+          "classified_support": 40,
+          "correct": 12,
+          "precision": 1.0,
+          "recall_classified_only": 0.3,
+          "f1": 0.46153846153846156,
+          "correct_over_all_class_episodes": 0.3
+        },
+        "preparing_food": {
+          "expected_support": 0,
+          "classified_support": 0,
+          "correct": 0,
+          "precision": 0.0,
+          "recall_classified_only": 0.0,
+          "f1": 0.0,
+          "correct_over_all_class_episodes": null
+        },
+        "eating_and_medication": {
+          "expected_support": 0,
+          "classified_support": 0,
+          "correct": 0,
+          "precision": 0.0,
+          "recall_classified_only": 0.0,
+          "f1": 0.0,
+          "correct_over_all_class_episodes": null
+        },
+        "cleaning_utensils": {
+          "expected_support": 0,
+          "classified_support": 0,
+          "correct": 0,
+          "precision": 0.0,
+          "recall_classified_only": 0.0,
+          "f1": 0.0,
+          "correct_over_all_class_episodes": null
+        }
+      },
+      "logical_queries": 0,
+      "attempts": 0,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "processing_s": 0.0013379621668718755,
+      "inference_s": 0,
+      "wall_s_sum": 0.0013379621668718755,
+      "missing_usage_responses": 0,
+      "action_execution": {
+        "selected_requests": 40,
+        "no_action": 0,
+        "arguments_valid": 40,
+        "arguments_invalid": 0,
+        "argument_valid_rate": 1.0,
+        "technical_attempts": 40,
+        "technical_successes": 40,
+        "technical_success_rate": 1.0,
+        "invalid_argument_blocks": 0,
+        "execution_failed_or_unknown": 0,
+        "selected_without_successful_execution": 0
+      }
+    },
+    "naive_bayes/activity-3": {
+      "expected": 40,
+      "recorded": 40,
+      "valid_responses": 40,
+      "valid_response_rate": 1.0,
+      "classified": 40,
+      "coverage": 1.0,
+      "indeterminate": 0,
+      "indeterminate_rate": 0.0,
+      "failures_or_missing": 0,
+      "accuracy_classified_only": 0.975,
+      "correct_over_all_expected": 0.975,
+      "confusion_matrix": {
+        "labels": [
+          "making_phone_call",
+          "washing_hands",
+          "preparing_food",
+          "eating_and_medication",
+          "cleaning_utensils"
+        ],
+        "true_rows_predicted_columns": [
+          [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            39,
+            0,
+            1
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        ]
+      },
+      "per_class": {
+        "making_phone_call": {
+          "expected_support": 0,
+          "classified_support": 0,
+          "correct": 0,
+          "precision": 0.0,
+          "recall_classified_only": 0.0,
+          "f1": 0.0,
+          "correct_over_all_class_episodes": null
+        },
+        "washing_hands": {
+          "expected_support": 0,
+          "classified_support": 0,
+          "correct": 0,
+          "precision": 0.0,
+          "recall_classified_only": 0.0,
+          "f1": 0.0,
+          "correct_over_all_class_episodes": null
+        },
+        "preparing_food": {
+          "expected_support": 40,
+          "classified_support": 40,
+          "correct": 39,
+          "precision": 1.0,
+          "recall_classified_only": 0.975,
+          "f1": 0.9873417721518988,
+          "correct_over_all_class_episodes": 0.975
+        },
+        "eating_and_medication": {
+          "expected_support": 0,
+          "classified_support": 0,
+          "correct": 0,
+          "precision": 0.0,
+          "recall_classified_only": 0.0,
+          "f1": 0.0,
+          "correct_over_all_class_episodes": null
+        },
+        "cleaning_utensils": {
+          "expected_support": 0,
+          "classified_support": 0,
+          "correct": 0,
+          "precision": 0.0,
+          "recall_classified_only": 0.0,
+          "f1": 0.0,
+          "correct_over_all_class_episodes": null
+        }
+      },
+      "logical_queries": 0,
+      "attempts": 0,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "processing_s": 0.00482300081057474,
+      "inference_s": 0,
+      "wall_s_sum": 0.00482300081057474,
+      "missing_usage_responses": 0,
+      "action_execution": {
+        "selected_requests": 40,
+        "no_action": 0,
+        "arguments_valid": 40,
+        "arguments_invalid": 0,
+        "argument_valid_rate": 1.0,
+        "technical_attempts": 40,
+        "technical_successes": 40,
+        "technical_success_rate": 1.0,
+        "invalid_argument_blocks": 0,
+        "execution_failed_or_unknown": 0,
+        "selected_without_successful_execution": 0
+      }
+    },
+    "naive_bayes/activity-4": {
+      "expected": 40,
+      "recorded": 40,
+      "valid_responses": 40,
+      "valid_response_rate": 1.0,
+      "classified": 40,
+      "coverage": 1.0,
+      "indeterminate": 0,
+      "indeterminate_rate": 0.0,
+      "failures_or_missing": 0,
+      "accuracy_classified_only": 0.65,
+      "correct_over_all_expected": 0.65,
+      "confusion_matrix": {
+        "labels": [
+          "making_phone_call",
+          "washing_hands",
+          "preparing_food",
+          "eating_and_medication",
+          "cleaning_utensils"
+        ],
+        "true_rows_predicted_columns": [
+          [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            5,
+            0,
+            26,
+            9
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        ]
+      },
+      "per_class": {
+        "making_phone_call": {
+          "expected_support": 0,
+          "classified_support": 0,
+          "correct": 0,
+          "precision": 0.0,
+          "recall_classified_only": 0.0,
+          "f1": 0.0,
+          "correct_over_all_class_episodes": null
+        },
+        "washing_hands": {
+          "expected_support": 0,
+          "classified_support": 0,
+          "correct": 0,
+          "precision": 0.0,
+          "recall_classified_only": 0.0,
+          "f1": 0.0,
+          "correct_over_all_class_episodes": null
+        },
+        "preparing_food": {
+          "expected_support": 0,
+          "classified_support": 0,
+          "correct": 0,
+          "precision": 0.0,
+          "recall_classified_only": 0.0,
+          "f1": 0.0,
+          "correct_over_all_class_episodes": null
+        },
+        "eating_and_medication": {
+          "expected_support": 40,
+          "classified_support": 40,
+          "correct": 26,
+          "precision": 1.0,
+          "recall_classified_only": 0.65,
+          "f1": 0.7878787878787878,
+          "correct_over_all_class_episodes": 0.65
+        },
+        "cleaning_utensils": {
+          "expected_support": 0,
+          "classified_support": 0,
+          "correct": 0,
+          "precision": 0.0,
+          "recall_classified_only": 0.0,
+          "f1": 0.0,
+          "correct_over_all_class_episodes": null
+        }
+      },
+      "logical_queries": 0,
+      "attempts": 0,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "processing_s": 0.0019000408938154578,
+      "inference_s": 0,
+      "wall_s_sum": 0.0019000408938154578,
+      "missing_usage_responses": 0,
+      "action_execution": {
+        "selected_requests": 40,
+        "no_action": 0,
+        "arguments_valid": 40,
+        "arguments_invalid": 0,
+        "argument_valid_rate": 1.0,
+        "technical_attempts": 40,
+        "technical_successes": 40,
+        "technical_success_rate": 1.0,
+        "invalid_argument_blocks": 0,
+        "execution_failed_or_unknown": 0,
+        "selected_without_successful_execution": 0
+      }
+    },
+    "naive_bayes/activity-5": {
+      "expected": 40,
+      "recorded": 40,
+      "valid_responses": 40,
+      "valid_response_rate": 1.0,
+      "classified": 40,
+      "coverage": 1.0,
+      "indeterminate": 0,
+      "indeterminate_rate": 0.0,
+      "failures_or_missing": 0,
+      "accuracy_classified_only": 0.9,
+      "correct_over_all_expected": 0.9,
+      "confusion_matrix": {
+        "labels": [
+          "making_phone_call",
+          "washing_hands",
+          "preparing_food",
+          "eating_and_medication",
+          "cleaning_utensils"
+        ],
+        "true_rows_predicted_columns": [
+          [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            4,
+            0,
+            0,
+            36
+          ]
+        ]
+      },
+      "per_class": {
+        "making_phone_call": {
+          "expected_support": 0,
+          "classified_support": 0,
+          "correct": 0,
+          "precision": 0.0,
+          "recall_classified_only": 0.0,
+          "f1": 0.0,
+          "correct_over_all_class_episodes": null
+        },
+        "washing_hands": {
+          "expected_support": 0,
+          "classified_support": 0,
+          "correct": 0,
+          "precision": 0.0,
+          "recall_classified_only": 0.0,
+          "f1": 0.0,
+          "correct_over_all_class_episodes": null
+        },
+        "preparing_food": {
+          "expected_support": 0,
+          "classified_support": 0,
+          "correct": 0,
+          "precision": 0.0,
+          "recall_classified_only": 0.0,
+          "f1": 0.0,
+          "correct_over_all_class_episodes": null
+        },
+        "eating_and_medication": {
+          "expected_support": 0,
+          "classified_support": 0,
+          "correct": 0,
+          "precision": 0.0,
+          "recall_classified_only": 0.0,
+          "f1": 0.0,
+          "correct_over_all_class_episodes": null
+        },
+        "cleaning_utensils": {
+          "expected_support": 40,
+          "classified_support": 40,
+          "correct": 36,
+          "precision": 1.0,
+          "recall_classified_only": 0.9,
+          "f1": 0.9473684210526315,
+          "correct_over_all_class_episodes": 0.9
+        }
+      },
+      "logical_queries": 0,
+      "attempts": 0,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "processing_s": 0.002492124796845019,
+      "inference_s": 0,
+      "wall_s_sum": 0.002492124796845019,
+      "missing_usage_responses": 0,
+      "action_execution": {
+        "selected_requests": 40,
+        "no_action": 0,
+        "arguments_valid": 40,
+        "arguments_invalid": 0,
+        "argument_valid_rate": 1.0,
+        "technical_attempts": 40,
+        "technical_successes": 40,
+        "technical_success_rate": 1.0,
+        "invalid_argument_blocks": 0,
+        "execution_failed_or_unknown": 0,
+        "selected_without_successful_execution": 0
+      }
+    },
+    "naive_bayes/condition-adl_noerror": {
+      "expected": 110,
+      "recorded": 110,
+      "valid_responses": 110,
+      "valid_response_rate": 1.0,
+      "classified": 110,
+      "coverage": 1.0,
+      "indeterminate": 0,
+      "indeterminate_rate": 0.0,
+      "failures_or_missing": 0,
+      "accuracy_classified_only": 0.7909090909090909,
+      "correct_over_all_expected": 0.7909090909090909,
+      "precision_macro": 0.8714285714285713,
+      "recall_macro": 0.7909090909090909,
+      "f1_macro": 0.7798618438638697,
+      "confusion_matrix": {
+        "labels": [
+          "making_phone_call",
+          "washing_hands",
+          "preparing_food",
+          "eating_and_medication",
+          "cleaning_utensils"
+        ],
+        "true_rows_predicted_columns": [
+          [
+            22,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            6,
+            0,
+            0,
+            16
+          ],
+          [
+            0,
+            0,
+            21,
+            0,
+            1
+          ],
+          [
+            0,
+            1,
+            0,
+            16,
+            5
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            22
+          ]
+        ]
+      },
+      "per_class": {
+        "making_phone_call": {
+          "expected_support": 22,
+          "classified_support": 22,
+          "correct": 22,
+          "precision": 1.0,
+          "recall_classified_only": 1.0,
+          "f1": 1.0,
+          "correct_over_all_class_episodes": 1.0
+        },
+        "washing_hands": {
+          "expected_support": 22,
+          "classified_support": 22,
+          "correct": 6,
+          "precision": 0.8571428571428571,
+          "recall_classified_only": 0.2727272727272727,
+          "f1": 0.41379310344827586,
+          "correct_over_all_class_episodes": 0.2727272727272727
+        },
+        "preparing_food": {
+          "expected_support": 22,
+          "classified_support": 22,
+          "correct": 21,
+          "precision": 1.0,
+          "recall_classified_only": 0.9545454545454546,
+          "f1": 0.9767441860465116,
+          "correct_over_all_class_episodes": 0.9545454545454546
+        },
+        "eating_and_medication": {
+          "expected_support": 22,
+          "classified_support": 22,
+          "correct": 16,
+          "precision": 1.0,
+          "recall_classified_only": 0.7272727272727273,
+          "f1": 0.8421052631578947,
+          "correct_over_all_class_episodes": 0.7272727272727273
+        },
+        "cleaning_utensils": {
+          "expected_support": 22,
+          "classified_support": 22,
+          "correct": 22,
+          "precision": 0.5,
+          "recall_classified_only": 1.0,
+          "f1": 0.6666666666666666,
+          "correct_over_all_class_episodes": 1.0
+        }
+      },
+      "logical_queries": 0,
+      "attempts": 0,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "processing_s": 0.0072680049343034625,
+      "inference_s": 0,
+      "wall_s_sum": 0.0072680049343034625,
+      "missing_usage_responses": 0,
+      "action_execution": {
+        "selected_requests": 110,
+        "no_action": 0,
+        "arguments_valid": 110,
+        "arguments_invalid": 0,
+        "argument_valid_rate": 1.0,
+        "technical_attempts": 110,
+        "technical_successes": 110,
+        "technical_success_rate": 1.0,
+        "invalid_argument_blocks": 0,
+        "execution_failed_or_unknown": 0,
+        "selected_without_successful_execution": 0
+      }
+    },
+    "naive_bayes/condition-adl_error": {
+      "expected": 90,
+      "recorded": 90,
+      "valid_responses": 90,
+      "valid_response_rate": 1.0,
+      "classified": 90,
+      "coverage": 1.0,
+      "indeterminate": 0,
+      "indeterminate_rate": 0.0,
+      "failures_or_missing": 0,
+      "accuracy_classified_only": 0.7333333333333333,
+      "correct_over_all_expected": 0.7333333333333333,
+      "precision_macro": 0.779047619047619,
+      "recall_macro": 0.7333333333333333,
+      "f1_macro": 0.7345238095238095,
+      "confusion_matrix": {
+        "labels": [
+          "making_phone_call",
+          "washing_hands",
+          "preparing_food",
+          "eating_and_medication",
+          "cleaning_utensils"
+        ],
+        "true_rows_predicted_columns": [
+          [
+            18,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            6,
+            0,
+            0,
+            12
+          ],
+          [
+            0,
+            0,
+            18,
+            0,
+            0
+          ],
+          [
+            0,
+            4,
+            0,
+            10,
+            4
+          ],
+          [
+            0,
+            4,
+            0,
+            0,
+            14
+          ]
+        ]
+      },
+      "per_class": {
+        "making_phone_call": {
+          "expected_support": 18,
+          "classified_support": 18,
+          "correct": 18,
+          "precision": 1.0,
+          "recall_classified_only": 1.0,
+          "f1": 1.0,
+          "correct_over_all_class_episodes": 1.0
+        },
+        "washing_hands": {
+          "expected_support": 18,
+          "classified_support": 18,
+          "correct": 6,
+          "precision": 0.42857142857142855,
+          "recall_classified_only": 0.3333333333333333,
+          "f1": 0.375,
+          "correct_over_all_class_episodes": 0.3333333333333333
+        },
+        "preparing_food": {
+          "expected_support": 18,
+          "classified_support": 18,
+          "correct": 18,
+          "precision": 1.0,
+          "recall_classified_only": 1.0,
+          "f1": 1.0,
+          "correct_over_all_class_episodes": 1.0
+        },
+        "eating_and_medication": {
+          "expected_support": 18,
+          "classified_support": 18,
+          "correct": 10,
+          "precision": 1.0,
+          "recall_classified_only": 0.5555555555555556,
+          "f1": 0.7142857142857143,
+          "correct_over_all_class_episodes": 0.5555555555555556
+        },
+        "cleaning_utensils": {
+          "expected_support": 18,
+          "classified_support": 18,
+          "correct": 14,
+          "precision": 0.4666666666666667,
+          "recall_classified_only": 0.7777777777777778,
+          "f1": 0.5833333333333334,
+          "correct_over_all_class_episodes": 0.7777777777777778
+        }
+      },
+      "logical_queries": 0,
+      "attempts": 0,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "processing_s": 0.005689206765964627,
+      "inference_s": 0,
+      "wall_s_sum": 0.005689206765964627,
+      "missing_usage_responses": 0,
+      "action_execution": {
+        "selected_requests": 90,
+        "no_action": 0,
+        "arguments_valid": 90,
+        "arguments_invalid": 0,
+        "argument_valid_rate": 1.0,
+        "technical_attempts": 90,
+        "technical_successes": 90,
+        "technical_success_rate": 1.0,
+        "invalid_argument_blocks": 0,
+        "execution_failed_or_unknown": 0,
+        "selected_without_successful_execution": 0
+      }
+    },
+    "markov": {
+      "expected": 200,
+      "recorded": 200,
+      "valid_responses": 200,
+      "valid_response_rate": 1.0,
+      "classified": 200,
+      "coverage": 1.0,
+      "indeterminate": 0,
+      "indeterminate_rate": 0.0,
+      "failures_or_missing": 0,
+      "accuracy_classified_only": 0.82,
+      "correct_over_all_expected": 0.82,
+      "precision_macro": 0.9001422475106686,
+      "recall_macro": 0.82,
+      "f1_macro": 0.7932523616734143,
+      "confusion_matrix": {
+        "labels": [
+          "making_phone_call",
+          "washing_hands",
+          "preparing_food",
+          "eating_and_medication",
+          "cleaning_utensils"
+        ],
+        "true_rows_predicted_columns": [
+          [
+            40,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            8,
+            0,
+            0,
+            32
+          ],
+          [
+            0,
+            0,
+            40,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            37,
+            3
+          ],
+          [
+            0,
+            0,
+            0,
+            1,
+            39
+          ]
+        ]
+      },
+      "per_class": {
+        "making_phone_call": {
+          "expected_support": 40,
+          "classified_support": 40,
+          "correct": 40,
+          "precision": 1.0,
+          "recall_classified_only": 1.0,
+          "f1": 1.0,
+          "correct_over_all_class_episodes": 1.0
+        },
+        "washing_hands": {
+          "expected_support": 40,
+          "classified_support": 40,
+          "correct": 8,
+          "precision": 1.0,
+          "recall_classified_only": 0.2,
+          "f1": 0.3333333333333333,
+          "correct_over_all_class_episodes": 0.2
+        },
+        "preparing_food": {
+          "expected_support": 40,
+          "classified_support": 40,
+          "correct": 40,
+          "precision": 1.0,
+          "recall_classified_only": 1.0,
+          "f1": 1.0,
+          "correct_over_all_class_episodes": 1.0
+        },
+        "eating_and_medication": {
+          "expected_support": 40,
+          "classified_support": 40,
+          "correct": 37,
+          "precision": 0.9736842105263158,
+          "recall_classified_only": 0.925,
+          "f1": 0.9487179487179487,
+          "correct_over_all_class_episodes": 0.925
+        },
+        "cleaning_utensils": {
+          "expected_support": 40,
+          "classified_support": 40,
+          "correct": 39,
+          "precision": 0.527027027027027,
+          "recall_classified_only": 0.975,
+          "f1": 0.6842105263157895,
+          "correct_over_all_class_episodes": 0.975
+        }
+      },
+      "logical_queries": 0,
+      "attempts": 0,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "processing_s": 0.0140892518684268,
+      "inference_s": 0,
+      "wall_s_sum": 0.0140892518684268,
+      "missing_usage_responses": 0,
+      "action_execution": {
+        "selected_requests": 200,
+        "no_action": 0,
+        "arguments_valid": 200,
+        "arguments_invalid": 0,
+        "argument_valid_rate": 1.0,
+        "technical_attempts": 200,
+        "technical_successes": 200,
+        "technical_success_rate": 1.0,
+        "invalid_argument_blocks": 0,
+        "execution_failed_or_unknown": 0,
+        "selected_without_successful_execution": 0
+      }
+    },
+    "markov/activity-1": {
+      "expected": 40,
+      "recorded": 40,
+      "valid_responses": 40,
+      "valid_response_rate": 1.0,
+      "classified": 40,
+      "coverage": 1.0,
+      "indeterminate": 0,
+      "indeterminate_rate": 0.0,
+      "failures_or_missing": 0,
+      "accuracy_classified_only": 1.0,
+      "correct_over_all_expected": 1.0,
+      "confusion_matrix": {
+        "labels": [
+          "making_phone_call",
+          "washing_hands",
+          "preparing_food",
+          "eating_and_medication",
+          "cleaning_utensils"
+        ],
+        "true_rows_predicted_columns": [
+          [
+            40,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        ]
+      },
+      "per_class": {
+        "making_phone_call": {
+          "expected_support": 40,
+          "classified_support": 40,
+          "correct": 40,
+          "precision": 1.0,
+          "recall_classified_only": 1.0,
+          "f1": 1.0,
+          "correct_over_all_class_episodes": 1.0
+        },
+        "washing_hands": {
+          "expected_support": 0,
+          "classified_support": 0,
+          "correct": 0,
+          "precision": 0.0,
+          "recall_classified_only": 0.0,
+          "f1": 0.0,
+          "correct_over_all_class_episodes": null
+        },
+        "preparing_food": {
+          "expected_support": 0,
+          "classified_support": 0,
+          "correct": 0,
+          "precision": 0.0,
+          "recall_classified_only": 0.0,
+          "f1": 0.0,
+          "correct_over_all_class_episodes": null
+        },
+        "eating_and_medication": {
+          "expected_support": 0,
+          "classified_support": 0,
+          "correct": 0,
+          "precision": 0.0,
+          "recall_classified_only": 0.0,
+          "f1": 0.0,
+          "correct_over_all_class_episodes": null
+        },
+        "cleaning_utensils": {
+          "expected_support": 0,
+          "classified_support": 0,
+          "correct": 0,
+          "precision": 0.0,
+          "recall_classified_only": 0.0,
+          "f1": 0.0,
+          "correct_over_all_class_episodes": null
+        }
+      },
+      "logical_queries": 0,
+      "attempts": 0,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "processing_s": 0.002450502070132643,
+      "inference_s": 0,
+      "wall_s_sum": 0.002450502070132643,
+      "missing_usage_responses": 0,
+      "action_execution": {
+        "selected_requests": 40,
+        "no_action": 0,
+        "arguments_valid": 40,
+        "arguments_invalid": 0,
+        "argument_valid_rate": 1.0,
+        "technical_attempts": 40,
+        "technical_successes": 40,
+        "technical_success_rate": 1.0,
+        "invalid_argument_blocks": 0,
+        "execution_failed_or_unknown": 0,
+        "selected_without_successful_execution": 0
+      }
+    },
+    "markov/activity-2": {
+      "expected": 40,
+      "recorded": 40,
+      "valid_responses": 40,
+      "valid_response_rate": 1.0,
+      "classified": 40,
+      "coverage": 1.0,
+      "indeterminate": 0,
+      "indeterminate_rate": 0.0,
+      "failures_or_missing": 0,
+      "accuracy_classified_only": 0.2,
+      "correct_over_all_expected": 0.2,
+      "confusion_matrix": {
+        "labels": [
+          "making_phone_call",
+          "washing_hands",
+          "preparing_food",
+          "eating_and_medication",
+          "cleaning_utensils"
+        ],
+        "true_rows_predicted_columns": [
+          [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            8,
+            0,
+            0,
+            32
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        ]
+      },
+      "per_class": {
+        "making_phone_call": {
+          "expected_support": 0,
+          "classified_support": 0,
+          "correct": 0,
+          "precision": 0.0,
+          "recall_classified_only": 0.0,
+          "f1": 0.0,
+          "correct_over_all_class_episodes": null
+        },
+        "washing_hands": {
+          "expected_support": 40,
+          "classified_support": 40,
+          "correct": 8,
+          "precision": 1.0,
+          "recall_classified_only": 0.2,
+          "f1": 0.3333333333333333,
+          "correct_over_all_class_episodes": 0.2
+        },
+        "preparing_food": {
+          "expected_support": 0,
+          "classified_support": 0,
+          "correct": 0,
+          "precision": 0.0,
+          "recall_classified_only": 0.0,
+          "f1": 0.0,
+          "correct_over_all_class_episodes": null
+        },
+        "eating_and_medication": {
+          "expected_support": 0,
+          "classified_support": 0,
+          "correct": 0,
+          "precision": 0.0,
+          "recall_classified_only": 0.0,
+          "f1": 0.0,
+          "correct_over_all_class_episodes": null
+        },
+        "cleaning_utensils": {
+          "expected_support": 0,
+          "classified_support": 0,
+          "correct": 0,
+          "precision": 0.0,
+          "recall_classified_only": 0.0,
+          "f1": 0.0,
+          "correct_over_all_class_episodes": null
+        }
+      },
+      "logical_queries": 0,
+      "attempts": 0,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "processing_s": 0.0014932922786101699,
+      "inference_s": 0,
+      "wall_s_sum": 0.0014932922786101699,
+      "missing_usage_responses": 0,
+      "action_execution": {
+        "selected_requests": 40,
+        "no_action": 0,
+        "arguments_valid": 40,
+        "arguments_invalid": 0,
+        "argument_valid_rate": 1.0,
+        "technical_attempts": 40,
+        "technical_successes": 40,
+        "technical_success_rate": 1.0,
+        "invalid_argument_blocks": 0,
+        "execution_failed_or_unknown": 0,
+        "selected_without_successful_execution": 0
+      }
+    },
+    "markov/activity-3": {
+      "expected": 40,
+      "recorded": 40,
+      "valid_responses": 40,
+      "valid_response_rate": 1.0,
+      "classified": 40,
+      "coverage": 1.0,
+      "indeterminate": 0,
+      "indeterminate_rate": 0.0,
+      "failures_or_missing": 0,
+      "accuracy_classified_only": 1.0,
+      "correct_over_all_expected": 1.0,
+      "confusion_matrix": {
+        "labels": [
+          "making_phone_call",
+          "washing_hands",
+          "preparing_food",
+          "eating_and_medication",
+          "cleaning_utensils"
+        ],
+        "true_rows_predicted_columns": [
+          [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            40,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        ]
+      },
+      "per_class": {
+        "making_phone_call": {
+          "expected_support": 0,
+          "classified_support": 0,
+          "correct": 0,
+          "precision": 0.0,
+          "recall_classified_only": 0.0,
+          "f1": 0.0,
+          "correct_over_all_class_episodes": null
+        },
+        "washing_hands": {
+          "expected_support": 0,
+          "classified_support": 0,
+          "correct": 0,
+          "precision": 0.0,
+          "recall_classified_only": 0.0,
+          "f1": 0.0,
+          "correct_over_all_class_episodes": null
+        },
+        "preparing_food": {
+          "expected_support": 40,
+          "classified_support": 40,
+          "correct": 40,
+          "precision": 1.0,
+          "recall_classified_only": 1.0,
+          "f1": 1.0,
+          "correct_over_all_class_episodes": 1.0
+        },
+        "eating_and_medication": {
+          "expected_support": 0,
+          "classified_support": 0,
+          "correct": 0,
+          "precision": 0.0,
+          "recall_classified_only": 0.0,
+          "f1": 0.0,
+          "correct_over_all_class_episodes": null
+        },
+        "cleaning_utensils": {
+          "expected_support": 0,
+          "classified_support": 0,
+          "correct": 0,
+          "precision": 0.0,
+          "recall_classified_only": 0.0,
+          "f1": 0.0,
+          "correct_over_all_class_episodes": null
+        }
+      },
+      "logical_queries": 0,
+      "attempts": 0,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "processing_s": 0.005305499653331935,
+      "inference_s": 0,
+      "wall_s_sum": 0.005305499653331935,
+      "missing_usage_responses": 0,
+      "action_execution": {
+        "selected_requests": 40,
+        "no_action": 0,
+        "arguments_valid": 40,
+        "arguments_invalid": 0,
+        "argument_valid_rate": 1.0,
+        "technical_attempts": 40,
+        "technical_successes": 40,
+        "technical_success_rate": 1.0,
+        "invalid_argument_blocks": 0,
+        "execution_failed_or_unknown": 0,
+        "selected_without_successful_execution": 0
+      }
+    },
+    "markov/activity-4": {
+      "expected": 40,
+      "recorded": 40,
+      "valid_responses": 40,
+      "valid_response_rate": 1.0,
+      "classified": 40,
+      "coverage": 1.0,
+      "indeterminate": 0,
+      "indeterminate_rate": 0.0,
+      "failures_or_missing": 0,
+      "accuracy_classified_only": 0.925,
+      "correct_over_all_expected": 0.925,
+      "confusion_matrix": {
+        "labels": [
+          "making_phone_call",
+          "washing_hands",
+          "preparing_food",
+          "eating_and_medication",
+          "cleaning_utensils"
+        ],
+        "true_rows_predicted_columns": [
+          [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            37,
+            3
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        ]
+      },
+      "per_class": {
+        "making_phone_call": {
+          "expected_support": 0,
+          "classified_support": 0,
+          "correct": 0,
+          "precision": 0.0,
+          "recall_classified_only": 0.0,
+          "f1": 0.0,
+          "correct_over_all_class_episodes": null
+        },
+        "washing_hands": {
+          "expected_support": 0,
+          "classified_support": 0,
+          "correct": 0,
+          "precision": 0.0,
+          "recall_classified_only": 0.0,
+          "f1": 0.0,
+          "correct_over_all_class_episodes": null
+        },
+        "preparing_food": {
+          "expected_support": 0,
+          "classified_support": 0,
+          "correct": 0,
+          "precision": 0.0,
+          "recall_classified_only": 0.0,
+          "f1": 0.0,
+          "correct_over_all_class_episodes": null
+        },
+        "eating_and_medication": {
+          "expected_support": 40,
+          "classified_support": 40,
+          "correct": 37,
+          "precision": 1.0,
+          "recall_classified_only": 0.925,
+          "f1": 0.961038961038961,
+          "correct_over_all_class_episodes": 0.925
+        },
+        "cleaning_utensils": {
+          "expected_support": 0,
+          "classified_support": 0,
+          "correct": 0,
+          "precision": 0.0,
+          "recall_classified_only": 0.0,
+          "f1": 0.0,
+          "correct_over_all_class_episodes": null
+        }
+      },
+      "logical_queries": 0,
+      "attempts": 0,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "processing_s": 0.002110081957653165,
+      "inference_s": 0,
+      "wall_s_sum": 0.002110081957653165,
+      "missing_usage_responses": 0,
+      "action_execution": {
+        "selected_requests": 40,
+        "no_action": 0,
+        "arguments_valid": 40,
+        "arguments_invalid": 0,
+        "argument_valid_rate": 1.0,
+        "technical_attempts": 40,
+        "technical_successes": 40,
+        "technical_success_rate": 1.0,
+        "invalid_argument_blocks": 0,
+        "execution_failed_or_unknown": 0,
+        "selected_without_successful_execution": 0
+      }
+    },
+    "markov/activity-5": {
+      "expected": 40,
+      "recorded": 40,
+      "valid_responses": 40,
+      "valid_response_rate": 1.0,
+      "classified": 40,
+      "coverage": 1.0,
+      "indeterminate": 0,
+      "indeterminate_rate": 0.0,
+      "failures_or_missing": 0,
+      "accuracy_classified_only": 0.975,
+      "correct_over_all_expected": 0.975,
+      "confusion_matrix": {
+        "labels": [
+          "making_phone_call",
+          "washing_hands",
+          "preparing_food",
+          "eating_and_medication",
+          "cleaning_utensils"
+        ],
+        "true_rows_predicted_columns": [
+          [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            1,
+            39
+          ]
+        ]
+      },
+      "per_class": {
+        "making_phone_call": {
+          "expected_support": 0,
+          "classified_support": 0,
+          "correct": 0,
+          "precision": 0.0,
+          "recall_classified_only": 0.0,
+          "f1": 0.0,
+          "correct_over_all_class_episodes": null
+        },
+        "washing_hands": {
+          "expected_support": 0,
+          "classified_support": 0,
+          "correct": 0,
+          "precision": 0.0,
+          "recall_classified_only": 0.0,
+          "f1": 0.0,
+          "correct_over_all_class_episodes": null
+        },
+        "preparing_food": {
+          "expected_support": 0,
+          "classified_support": 0,
+          "correct": 0,
+          "precision": 0.0,
+          "recall_classified_only": 0.0,
+          "f1": 0.0,
+          "correct_over_all_class_episodes": null
+        },
+        "eating_and_medication": {
+          "expected_support": 0,
+          "classified_support": 0,
+          "correct": 0,
+          "precision": 0.0,
+          "recall_classified_only": 0.0,
+          "f1": 0.0,
+          "correct_over_all_class_episodes": null
+        },
+        "cleaning_utensils": {
+          "expected_support": 40,
+          "classified_support": 40,
+          "correct": 39,
+          "precision": 1.0,
+          "recall_classified_only": 0.975,
+          "f1": 0.9873417721518988,
+          "correct_over_all_class_episodes": 0.975
+        }
+      },
+      "logical_queries": 0,
+      "attempts": 0,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "processing_s": 0.0027298759086988866,
+      "inference_s": 0,
+      "wall_s_sum": 0.0027298759086988866,
+      "missing_usage_responses": 0,
+      "action_execution": {
+        "selected_requests": 40,
+        "no_action": 0,
+        "arguments_valid": 40,
+        "arguments_invalid": 0,
+        "argument_valid_rate": 1.0,
+        "technical_attempts": 40,
+        "technical_successes": 40,
+        "technical_success_rate": 1.0,
+        "invalid_argument_blocks": 0,
+        "execution_failed_or_unknown": 0,
+        "selected_without_successful_execution": 0
+      }
+    },
+    "markov/condition-adl_noerror": {
+      "expected": 110,
+      "recorded": 110,
+      "valid_responses": 110,
+      "valid_response_rate": 1.0,
+      "classified": 110,
+      "coverage": 1.0,
+      "indeterminate": 0,
+      "indeterminate_rate": 0.0,
+      "failures_or_missing": 0,
+      "accuracy_classified_only": 0.8,
+      "correct_over_all_expected": 0.8,
+      "precision_macro": 0.8904761904761905,
+      "recall_macro": 0.8,
+      "f1_macro": 0.765296511627907,
+      "confusion_matrix": {
+        "labels": [
+          "making_phone_call",
+          "washing_hands",
+          "preparing_food",
+          "eating_and_medication",
+          "cleaning_utensils"
+        ],
+        "true_rows_predicted_columns": [
+          [
+            22,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            3,
+            0,
+            0,
+            19
+          ],
+          [
+            0,
+            0,
+            22,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            20,
+            2
+          ],
+          [
+            0,
+            0,
+            0,
+            1,
+            21
+          ]
+        ]
+      },
+      "per_class": {
+        "making_phone_call": {
+          "expected_support": 22,
+          "classified_support": 22,
+          "correct": 22,
+          "precision": 1.0,
+          "recall_classified_only": 1.0,
+          "f1": 1.0,
+          "correct_over_all_class_episodes": 1.0
+        },
+        "washing_hands": {
+          "expected_support": 22,
+          "classified_support": 22,
+          "correct": 3,
+          "precision": 1.0,
+          "recall_classified_only": 0.13636363636363635,
+          "f1": 0.24,
+          "correct_over_all_class_episodes": 0.13636363636363635
+        },
+        "preparing_food": {
+          "expected_support": 22,
+          "classified_support": 22,
+          "correct": 22,
+          "precision": 1.0,
+          "recall_classified_only": 1.0,
+          "f1": 1.0,
+          "correct_over_all_class_episodes": 1.0
+        },
+        "eating_and_medication": {
+          "expected_support": 22,
+          "classified_support": 22,
+          "correct": 20,
+          "precision": 0.9523809523809523,
+          "recall_classified_only": 0.9090909090909091,
+          "f1": 0.9302325581395349,
+          "correct_over_all_class_episodes": 0.9090909090909091
+        },
+        "cleaning_utensils": {
+          "expected_support": 22,
+          "classified_support": 22,
+          "correct": 21,
+          "precision": 0.5,
+          "recall_classified_only": 0.9545454545454546,
+          "f1": 0.65625,
+          "correct_over_all_class_episodes": 0.9545454545454546
+        }
+      },
+      "logical_queries": 0,
+      "attempts": 0,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "processing_s": 0.007999209919944406,
+      "inference_s": 0,
+      "wall_s_sum": 0.007999209919944406,
+      "missing_usage_responses": 0,
+      "action_execution": {
+        "selected_requests": 110,
+        "no_action": 0,
+        "arguments_valid": 110,
+        "arguments_invalid": 0,
+        "argument_valid_rate": 1.0,
+        "technical_attempts": 110,
+        "technical_successes": 110,
+        "technical_success_rate": 1.0,
+        "invalid_argument_blocks": 0,
+        "execution_failed_or_unknown": 0,
+        "selected_without_successful_execution": 0
+      }
+    },
+    "markov/condition-adl_error": {
+      "expected": 90,
+      "recorded": 90,
+      "valid_responses": 90,
+      "valid_response_rate": 1.0,
+      "classified": 90,
+      "coverage": 1.0,
+      "indeterminate": 0,
+      "indeterminate_rate": 0.0,
+      "failures_or_missing": 0,
+      "accuracy_classified_only": 0.8444444444444444,
+      "correct_over_all_expected": 0.8444444444444444,
+      "precision_macro": 0.9125,
+      "recall_macro": 0.8444444444444444,
+      "f1_macro": 0.8252422360248447,
+      "confusion_matrix": {
+        "labels": [
+          "making_phone_call",
+          "washing_hands",
+          "preparing_food",
+          "eating_and_medication",
+          "cleaning_utensils"
+        ],
+        "true_rows_predicted_columns": [
+          [
+            18,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            5,
+            0,
+            0,
+            13
+          ],
+          [
+            0,
+            0,
+            18,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            17,
+            1
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            18
+          ]
+        ]
+      },
+      "per_class": {
+        "making_phone_call": {
+          "expected_support": 18,
+          "classified_support": 18,
+          "correct": 18,
+          "precision": 1.0,
+          "recall_classified_only": 1.0,
+          "f1": 1.0,
+          "correct_over_all_class_episodes": 1.0
+        },
+        "washing_hands": {
+          "expected_support": 18,
+          "classified_support": 18,
+          "correct": 5,
+          "precision": 1.0,
+          "recall_classified_only": 0.2777777777777778,
+          "f1": 0.43478260869565216,
+          "correct_over_all_class_episodes": 0.2777777777777778
+        },
+        "preparing_food": {
+          "expected_support": 18,
+          "classified_support": 18,
+          "correct": 18,
+          "precision": 1.0,
+          "recall_classified_only": 1.0,
+          "f1": 1.0,
+          "correct_over_all_class_episodes": 1.0
+        },
+        "eating_and_medication": {
+          "expected_support": 18,
+          "classified_support": 18,
+          "correct": 17,
+          "precision": 1.0,
+          "recall_classified_only": 0.9444444444444444,
+          "f1": 0.9714285714285714,
+          "correct_over_all_class_episodes": 0.9444444444444444
+        },
+        "cleaning_utensils": {
+          "expected_support": 18,
+          "classified_support": 18,
+          "correct": 18,
+          "precision": 0.5625,
+          "recall_classified_only": 1.0,
+          "f1": 0.72,
+          "correct_over_all_class_episodes": 1.0
+        }
+      },
+      "logical_queries": 0,
+      "attempts": 0,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "processing_s": 0.006090041948482394,
+      "inference_s": 0,
+      "wall_s_sum": 0.006090041948482394,
+      "missing_usage_responses": 0,
+      "action_execution": {
+        "selected_requests": 90,
+        "no_action": 0,
+        "arguments_valid": 90,
+        "arguments_invalid": 0,
+        "argument_valid_rate": 1.0,
+        "technical_attempts": 90,
+        "technical_successes": 90,
+        "technical_success_rate": 1.0,
+        "invalid_argument_blocks": 0,
+        "execution_failed_or_unknown": 0,
+        "selected_without_successful_execution": 0
+      }
+    }
+  }
+}

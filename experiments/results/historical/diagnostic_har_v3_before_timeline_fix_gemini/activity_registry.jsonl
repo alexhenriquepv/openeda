@@ -1,0 +1,10 @@
+{"scope": "naive/epffb4f8f59b9d", "action": "RegisterCooking", "activity": "preparing_food"}
+{"scope": "naive/ep44417df3c8b0", "action": "RegisterHandWashing", "activity": "washing_hands"}
+{"scope": "naive/epef83f25136c0", "action": "RegisterPhoneCall", "activity": "making_phone_call"}
+{"scope": "naive/epf495ed582050", "action": "RegisterCooking", "activity": "preparing_food"}
+{"scope": "naive/epf6721db42c16", "action": "RegisterEatingAndMedication", "activity": "eating_and_medication"}
+{"scope": "openeda/epffb4f8f59b9d", "action": "RegisterCooking", "activity": "preparing_food"}
+{"scope": "openeda/ep44417df3c8b0", "action": "RegisterCooking", "activity": "preparing_food"}
+{"scope": "openeda/epef83f25136c0", "action": "RegisterPhoneCall", "activity": "making_phone_call"}
+{"scope": "openeda/epf495ed582050", "action": "RegisterCooking", "activity": "preparing_food"}
+{"scope": "openeda/epf6721db42c16", "action": "RegisterCooking", "activity": "preparing_food"}

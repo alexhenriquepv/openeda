@@ -1,0 +1,190 @@
+{
+  "task": "har-actions-direct-v3",
+  "episodes": 20,
+  "OpenEDA-Periodic": {
+    "episodes": 20,
+    "total_source_events": 1066,
+    "logical_queries": 52,
+    "mean_queries_per_episode": 2.6,
+    "event_suppression_rate": 0.9512195121951219,
+    "trigger_reasons": {
+      "episode_end": 20,
+      "periodic_25": 32
+    },
+    "input_tokens": 115521,
+    "output_tokens": 2800,
+    "total_tokens": 118321,
+    "estimated_usd": 0.0126721,
+    "processing_s": 0.0820241920882836,
+    "inference_s": 53.605112584191374,
+    "final_accuracy": 0.7,
+    "final_f1_macro": 0.6608547008547008,
+    "first_query_accuracy": 0.65,
+    "first_query_valid_count": 20,
+    "recognition_breakdown": {
+      "early_stable_correct_count": 7,
+      "early_stable_correct_rate": 0.35,
+      "end_only_correct_count": 7,
+      "end_only_correct_rate": 0.35,
+      "incorrect_at_end_count": 6,
+      "incorrect_at_end_rate": 0.3,
+      "without_early_correct_count": 13,
+      "without_early_correct_rate": 0.65
+    },
+    "timing_early_stable_correct_only": {
+      "count": 7,
+      "mean_time_fraction": 0.2028435581858243,
+      "median_time_fraction": 0.15367602115767887,
+      "mean_event_fraction": 0.39782446294405327,
+      "median_event_fraction": 0.3424657534246575,
+      "mean_anticipation_s": 205.10705728571426,
+      "median_anticipation_s": 232.28364299999998,
+      "mean_anticipation_events": 45.57142857142857
+    },
+    "timing_all_final_correct": {
+      "count": 14,
+      "mean_time_fraction": 0.6014217790929122,
+      "median_time_fraction": 0.6661596569764066,
+      "mean_event_fraction": 0.6989122314720266,
+      "median_event_fraction": 0.8125,
+      "mean_anticipation_s": 102.55352864285713,
+      "median_anticipation_s": 33.7667445,
+      "mean_anticipation_events": 22.785714285714285
+    },
+    "decision_stability": {
+      "multi_step_episodes": 15,
+      "first_equals_final_rate": 0.7333333333333333,
+      "adjacent_step_agreement_rate": 0.875,
+      "episodes_with_action_changes": 4
+    }
+  },
+  "OpenEDA-CEP": {
+    "episodes": 20,
+    "total_source_events": 1066,
+    "logical_queries": 47,
+    "mean_queries_per_episode": 2.35,
+    "event_suppression_rate": 0.9559099437148217,
+    "trigger_reasons": {
+      "cabinet_item_cycle": 8,
+      "episode_end": 20,
+      "phone_start_end": 1,
+      "window_15_2modalities": 18
+    },
+    "input_tokens": 103098,
+    "output_tokens": 2610,
+    "total_tokens": 105708,
+    "estimated_usd": 0.0113538,
+    "processing_s": 0.08000113716116175,
+    "inference_s": 44.085601663275156,
+    "final_accuracy": 0.7,
+    "final_f1_macro": 0.6608547008547008,
+    "first_query_accuracy": 0.65,
+    "first_query_valid_count": 20,
+    "recognition_breakdown": {
+      "early_stable_correct_count": 8,
+      "early_stable_correct_rate": 0.4,
+      "end_only_correct_count": 6,
+      "end_only_correct_rate": 0.3,
+      "incorrect_at_end_count": 6,
+      "incorrect_at_end_rate": 0.3,
+      "without_early_correct_count": 12,
+      "without_early_correct_rate": 0.6
+    },
+    "timing_early_stable_correct_only": {
+      "count": 8,
+      "mean_time_fraction": 0.3956034994376446,
+      "median_time_fraction": 0.31076881977101944,
+      "mean_event_fraction": 0.5225702633141502,
+      "median_event_fraction": 0.49635674730399304,
+      "mean_anticipation_s": 175.580105625,
+      "median_anticipation_s": 151.871196,
+      "mean_anticipation_events": 39.875
+    },
+    "timing_all_final_correct": {
+      "count": 14,
+      "mean_time_fraction": 0.6546305711072254,
+      "median_time_fraction": 0.8535546237828543,
+      "mean_event_fraction": 0.7271830076080859,
+      "median_event_fraction": 0.9458333333333333,
+      "mean_anticipation_s": 100.33148892857143,
+      "median_anticipation_s": 14.569125,
+      "mean_anticipation_events": 22.785714285714285
+    },
+    "decision_stability": {
+      "multi_step_episodes": 14,
+      "first_equals_final_rate": 0.8571428571428571,
+      "adjacent_step_agreement_rate": 0.9259259259259259,
+      "episodes_with_action_changes": 2
+    }
+  },
+  "relative_change_CEP_vs_Periodic": {
+    "logical_queries_pct": -0.09615384615384616,
+    "input_tokens_pct": -0.1075388890331628,
+    "total_tokens_pct": -0.10659984280051724,
+    "estimated_usd_pct": -0.1040316916690998,
+    "inference_s_pct": -0.1775858768315246
+  },
+  "OpenEDA": {
+    "episodes": 20,
+    "total_source_events": 1066,
+    "logical_queries": 20,
+    "mean_queries_per_episode": 1.0,
+    "event_suppression_rate": 0.9812382739212008,
+    "trigger_reasons": {
+      "episode_end": 20
+    },
+    "input_tokens": 43364,
+    "output_tokens": 1102,
+    "total_tokens": 44466,
+    "estimated_usd": 0.0047772000000000005,
+    "processing_s": 0.007697223802097142,
+    "inference_s": 16.786117875017226,
+    "final_accuracy": 0.7,
+    "final_f1_macro": 0.6608547008547008,
+    "first_query_accuracy": 0.7,
+    "first_query_valid_count": 20,
+    "recognition_breakdown": {
+      "early_stable_correct_count": 0,
+      "early_stable_correct_rate": 0.0,
+      "end_only_correct_count": 14,
+      "end_only_correct_rate": 0.7,
+      "incorrect_at_end_count": 6,
+      "incorrect_at_end_rate": 0.3,
+      "without_early_correct_count": 20,
+      "without_early_correct_rate": 1.0
+    },
+    "timing_early_stable_correct_only": null,
+    "timing_all_final_correct": {
+      "count": 14,
+      "mean_time_fraction": 1.0,
+      "median_time_fraction": 1.0,
+      "mean_event_fraction": 1.0,
+      "median_event_fraction": 1.0,
+      "mean_anticipation_s": 0.0,
+      "median_anticipation_s": 0.0,
+      "mean_anticipation_events": 0
+    },
+    "decision_stability": {
+      "multi_step_episodes": 0,
+      "first_equals_final_rate": null,
+      "adjacent_step_agreement_rate": null,
+      "episodes_with_action_changes": 0
+    }
+  },
+  "paired_bootstrap_CEP_minus_Periodic": {
+    "participants": 4,
+    "bootstrap_samples": 10000,
+    "delta_accuracy": 0.0,
+    "delta_accuracy_ci95": [
+      0.0,
+      0.0
+    ],
+    "delta_accuracy_p": 1.0,
+    "delta_f1_macro": 0.0,
+    "delta_f1_macro_ci95": [
+      0.0,
+      0.0
+    ],
+    "delta_f1_macro_p": 1.0
+  }
+}

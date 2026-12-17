@@ -1,0 +1,37 @@
+{
+  "epffb4f8f59b9d": {
+    "participant": "p04",
+    "activity": 5,
+    "condition": "adl_noerror",
+    "error_condition": false,
+    "original_id": "adl_noerror/p04.t5.csv"
+  },
+  "ep44417df3c8b0": {
+    "participant": "p27",
+    "activity": 2,
+    "condition": "adl_error",
+    "error_condition": true,
+    "original_id": "adl_error/p27.t2.csv"
+  },
+  "epef83f25136c0": {
+    "participant": "p17",
+    "activity": 1,
+    "condition": "adl_error",
+    "error_condition": true,
+    "original_id": "adl_error/p17.t1.csv"
+  },
+  "epf495ed582050": {
+    "participant": "p17",
+    "activity": 3,
+    "condition": "adl_error",
+    "error_condition": true,
+    "original_id": "adl_error/p17.t3.csv"
+  },
+  "epf6721db42c16": {
+    "participant": "p04",
+    "activity": 4,
+    "condition": "adl_noerror",
+    "error_condition": false,
+    "original_id": "adl_noerror/p04.t4.csv"
+  }
+}

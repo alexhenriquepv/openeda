@@ -1,0 +1,9 @@
+{
+  "logical_queries": 40,
+  "physical_attempts": 40,
+  "charged_or_reserved_tokens": 117442,
+  "estimated_or_reserved_usd": 0.015730600000000004,
+  "wall_s": 64.99803195800632,
+  "completed": 40,
+  "failures": 8
+}

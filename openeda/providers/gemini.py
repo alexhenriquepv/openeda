@@ -1,101 +1,75 @@
-import google.generativeai as genai
-from typing import List, Dict, Any
-import json
-import os
-from ..interfaces import LLMProvider, ActionTask
+"""Native Gemini function calling with strict responses and invocation-level usage."""
+import asyncio
+from laboratory.decision_protocol import INSTRUCTION, validate_action
+from laboratory.inference_audit import Invocation, gemini_usage
 from ..models import ActionRequest
 
 class GeminiLLMProvider:
-    def __init__(self, api_key: str, model_name: str = "gemini-3.8-flash"):
-        genai.configure(api_key=api_key)
-        self.model = genai.GenerativeModel(model_name)
+    interface_version = 'native-required-choice-v1'
+    def __init__(self, api_key, model_name='gemini-2.5-flash-lite', *, client=None):
+        from google import genai
+        self.client = client if client is not None else genai.Client(api_key=api_key)
+        self.model_name = model_name
+        self.calls = []
+        self.last_prompt = self.last_response = ''
 
-    async def decide(self, context: str, available_tools: List[ActionTask]) -> List[ActionRequest]:
-        # 1. Convert ActionTasks to Gemini Tools format
-        gemini_tools = self._convert_tools(available_tools)
-        
-        # 2. Prepare the prompt
-        # We need to guide Gemini to use the tools based on the context
-        prompt = f"""
-        You are an intelligent agent operating in an IoT environment.
-        Your goal is to analyze the event context and decide if any action is needed.
-        
-        Context:
-        {context}
-        
-        If an action is necessary, call the appropriate tool. If no action is needed, just respond with "NO_ACTION".
-        """
-        
+    async def decide(self, context, available_tools):
+        from google.genai import types
+        self.last_prompt = (INSTRUCTION + '\nCall Intervene with a nonempty reason for YES. '
+                            'For NO call NoAction with a nonempty reason. '
+                            'Return exactly one function call, never a textual YES/NO.\nContext:\n' + context)
+        declarations = []
+        for task in available_tools:
+            properties = {k: {'type': 'INTEGER' if v == 'int' else 'STRING'} for k,v in task.parameters_schema.items()}
+            declarations.append(types.FunctionDeclaration(name=task.name, description=task.description,
+                parameters={'type': 'OBJECT', 'properties': properties, 'required': list(properties)}))
+        declarations.append(types.FunctionDeclaration(name='NoAction', description='Record NO: no assistance request.',
+            parameters={'type': 'OBJECT', 'properties': {'reason': {'type': 'STRING'}}, 'required': ['reason']}))
+        options = {'temperature': 0.0, 'max_output_tokens': 96,
+                   'tools': [types.Tool(function_declarations=declarations)] if declarations else None,
+                   'automatic_function_calling': types.AutomaticFunctionCallingConfig(disable=True),
+                   'tool_config': types.ToolConfig(function_calling_config=types.FunctionCallingConfig(
+                       mode='ANY', allowed_function_names=[d.name for d in declarations]))}
+        if self.model_name.startswith('gemini-2.5-flash'):
+            options['thinking_config'] = types.ThinkingConfig(thinking_budget=0)
+        self.last_response = ''
+        invocation = Invocation('gemini', self.model_name, 'function_call_decision')
+        response, error, raw_response = None, None, None
         try:
-            # 3. Generate content with tools
-            response = self.model.generate_content(
-                prompt,
-                tools=gemini_tools if gemini_tools else None,
-                tool_config={'function_calling_config': 'AUTO'}
-            )
-            
-            # 4. Parse response for tool calls
-            return self._parse_response(response)
-        except Exception as e:
-            print(f"[GeminiLLMProvider] Error: {e}")
-            return []
-
-    def _convert_tools(self, tasks: List[ActionTask]) -> List[Any]:
-        if not tasks:
-            return []
-        
-        tools = []
-        for task in tasks:
-            # Simple type mapping for this demo
-            props = {}
-            for name, type_str in task.parameters_schema.items():
-                if type_str == "int":
-                    props[name] = genai.protos.Schema(type=genai.protos.Type.INTEGER)
-                elif type_str == "str":
-                    props[name] = genai.protos.Schema(type=genai.protos.Type.STRING)
-                else:
-                    props[name] = genai.protos.Schema(type=genai.protos.Type.STRING) # Fallback
-
-            # Create a function declaration for each task
-            func_decl = genai.protos.FunctionDeclaration(
-                name=task.name,
-                description=task.description,
-                parameters=genai.protos.Schema(
-                    type=genai.protos.Type.OBJECT,
-                    properties=props,
-                    required=list(task.parameters_schema.keys())
-                )
-            )
-            tools.append(func_decl)
-        
-        # Gemini expects a tool object wrapping function declarations
-        return [genai.protos.Tool(function_declarations=tools)]
-
-    def _parse_response(self, response) -> List[ActionRequest]:
-        requests = []
-        
-        # Extract metadata (token usage)
-        usage = {}
-        if hasattr(response, "usage_metadata"):
-            usage = {
-                "prompt_tokens": response.usage_metadata.prompt_token_count,
-                "candidates_tokens": response.usage_metadata.candidates_token_count,
-                "total_tokens": response.usage_metadata.total_token_count
-            }
-
-        for candidate in response.candidates:
-            for part in candidate.content.parts:
-                if part.function_call:
-                    fc = part.function_call
-                    # Extract arguments
-                    args = {}
-                    for key, value in fc.args.items():
-                        args[key] = value
-                    
-                    requests.append(ActionRequest(
-                        tool_name=fc.name,
-                        parameters=args,
-                        reasoning="Gemini decided to call this tool.",
-                        metadata=usage
-                    ))
-        return requests
+            response = await asyncio.to_thread(self.client.models.generate_content, model=self.model_name,
+                contents=self.last_prompt, config=types.GenerateContentConfig(**options))
+            raw_response = response.model_dump(mode='json') if hasattr(response, 'model_dump') else str(response)
+            candidates = getattr(response, 'candidates', None) or []
+            if len(candidates) != 1:
+                raise ValueError('Expected exactly one Gemini candidate')
+            content = getattr(candidates[0], 'content', None)
+            parts = getattr(content, 'parts', None) or []
+            actions, text = [], []
+            for part in parts:
+                fc = getattr(part, 'function_call', None)
+                if fc:
+                    args = dict(fc.args or {})
+                    if fc.name == 'NoAction':
+                        if set(args) != {'reason'} or not isinstance(args['reason'], str) or not args['reason'].strip():
+                            raise ValueError('NoAction requires a nonempty string reason')
+                        text.append('NO_ACTION')
+                        continue
+                    action = ActionRequest(tool_name=fc.name, parameters=args, reasoning=args.get('reason', ''))
+                    validate_action(action, {task.name: task for task in available_tools})
+                    actions.append(action)
+                elif getattr(part, 'text', None):
+                    text.append(part.text)
+            self.last_response = '\n'.join(text) if not actions else str([a.model_dump() for a in actions])
+            if len(parts) != 1 or not getattr(parts[0], 'function_call', None):
+                raise ValueError('Expected exactly one decision function call')
+            return actions
+        except BaseException as exc:
+            error = exc
+            raise
+        finally:
+            record = invocation.finish(usage=gemini_usage(response),
+                returned_model=getattr(response, 'model_version', None), error=error)
+            record.update(prompt=self.last_prompt, response=raw_response, parsed_response=self.last_response,
+                          generation={'temperature': 0.0, 'thinking_budget': 0, 'max_output_tokens': 96,
+                                      'function_calling_mode': 'ANY', 'interface_version': self.interface_version})
+            self.calls.append(record)

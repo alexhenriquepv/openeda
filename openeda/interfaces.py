@@ -1,10 +1,20 @@
-from typing import Protocol, List, Dict, Any
+from typing import Protocol, List, Dict, Any, Optional
 from .models import Event, TaskResult, ActionRequest
+
+class CEPRule(Protocol):
+    """
+    Interface for Complex Event Processing (CEP) rules.
+    Decides if the current buffered block of events is complete and ready to be processed.
+    """
+    def evaluate(self, events: List[Event]) -> bool:
+        ...
 
 class ProcessingTask(Protocol):
     """
     Interface for determinstic processing tasks.
     """
+    cep_rule: Optional[CEPRule] = None
+
     async def process(self, event: Event) -> TaskResult:
         ...
 

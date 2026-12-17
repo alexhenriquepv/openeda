@@ -30,6 +30,8 @@ class TaskResult(BaseModel):
     features: Dict[str, Any]
     history: List[Dict[str, Any]] = Field(default_factory=list)
     eligible_tools: List[str] = Field(default_factory=list)
+    retrieval_metadata: Dict[str, Any] = Field(default_factory=dict)
+    stage_timings: Dict[str, float] = Field(default_factory=dict)
     knowledge: List[str] = Field(default_factory=list) # RAG context
 
 class DecisionContext(BaseModel):
